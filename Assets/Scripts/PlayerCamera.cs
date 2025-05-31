@@ -1,0 +1,33 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerCamera : MonoBehaviour
+{
+    [SerializeField] private GameObject mainCamera;
+    float mouseSensitivity = 1000f;
+
+    private float xRotation = 0f;
+
+    void Start()
+    {
+        //Cursor.lockState = CursorLockMode.Locked; // マウスカーソルを画面中央に固定＆非表示
+    }
+
+    void Update()
+    {
+        // マウスの移動量を取得
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+
+        // カメラの縦回転（ピッチ）を更新（上限・下限を設定）
+        xRotation -= mouseY;
+        xRotation = Mathf.Clamp(xRotation, -10f, 30f);
+
+        // カメラ（自分自身）を上下に回転
+        mainCamera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+
+        // プレイヤーの体を左右に回転
+        transform.Rotate(Vector3.up * mouseX);
+    }
+}
