@@ -1,0 +1,114 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class EnemyMovement : MonoBehaviour
+{
+    private float speed = 1.0f;
+    private Transform player;
+    [SerializeField] private Transform[] patrolPoints;
+    private int currentPatrolIndex = 0;
+    private bool isChasing = false;
+    private float detectionRadius = 16f;
+    private float fieldOfViewAngle = 120f;
+
+    NavMeshAgent agent;
+    // Start is called before the first frame update
+    void Start()
+    {
+        player = GameObject.Find("Player").GetComponent<Transform>();
+        agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        float distanceToPlayer = Vector3.Distance(player.position, transform.position);
+
+        if (distanceToPlayer <= detectionRadius)
+        {
+            if (IsPlayerInSight()) //追跡を開始
+            {
+                isChasing = true;
+                agent.SetDestination(player.position);
+            }
+            else //巡回を継続
+            {
+                if (!agent.pathPending && agent.remainingDistance < 0.5f)
+                {
+                    GoToNextPatrolPoint();
+                }
+            }
+        }
+        else
+        {
+            if (isChasing) //追跡を終了
+            {
+                isChasing = false;
+
+                if (patrolPoints.Length >= 2)
+                {
+                    GoToNextPatrolPoint();
+                }
+                else if (patrolPoints.Length == 1)
+                {
+                    agent.SetDestination(patrolPoints[currentPatrolIndex].position);
+                }
+                else if (patrolPoints.Length == 0)
+                {
+                    agent.ResetPath();
+                }
+            }
+            if (!agent.pathPending && agent.remainingDistance < 0.5f) //巡回を継続
+            {
+                GoToNextPatrolPoint();
+            }
+        }
+    }
+
+    void GoToNextPatrolPoint()
+    {
+        if (patrolPoints.Length <= 1) return;
+
+        agent.SetDestination(patrolPoints[currentPatrolIndex].position);
+        currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
+    }
+
+    bool IsPlayerInSight()
+    {
+        Vector3 directionToPlayer = player.position - transform.position;
+        float angle = Vector3.Angle(transform.forward, directionToPlayer);
+
+        if (angle < fieldOfViewAngle * 0.5f)
+        {
+            // 正面方向に入ってる
+            RaycastHit hit;
+            if (Physics.Raycast(transform.position + Vector3.up, directionToPlayer.normalized, out hit, detectionRadius))
+            {
+                if (hit.transform == player)
+                {
+                    // Ray がプレイヤーに届いた＝視界に障害物がない
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, detectionRadius);
+
+        // 視野角の可視化
+        Vector3 forward = transform.forward * detectionRadius;
+        Vector3 left = Quaternion.Euler(0, -fieldOfViewAngle / 2, 0) * forward;
+        Vector3 right = Quaternion.Euler(0, fieldOfViewAngle / 2, 0) * forward;
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawLine(transform.position, transform.position + left);
+        Gizmos.DrawLine(transform.position, transform.position + right);
+    }
+}

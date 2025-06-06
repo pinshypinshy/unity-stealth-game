@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class PlayerScript : MonoBehaviour
 {
-    public static int hp = 2;
+    public static int hp = 3;
+    public static Dictionary<string, int> ownedItems = new Dictionary<string, int>();
     GameManager gameManager;
     // Start is called before the first frame update
     void Start()

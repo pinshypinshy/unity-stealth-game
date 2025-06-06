@@ -22,4 +22,10 @@ public class GameManager : MonoBehaviour
         UI.GameOver();
         Time.timeScale = 0;
     }
+
+    public void GameClear()
+    {
+        UI.GameClear();
+        Time.timeScale = 0;
+    }
 }
