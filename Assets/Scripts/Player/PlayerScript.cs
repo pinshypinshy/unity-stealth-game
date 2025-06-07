@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerScript : MonoBehaviour
 {
     public static int hp = 3;
+    public static bool isInBox = false;
     public static Dictionary<string, int> ownedItems = new Dictionary<string, int>();
     GameManager gameManager;
     // Start is called before the first frame update

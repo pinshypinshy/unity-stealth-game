@@ -20,7 +20,6 @@ public class EnemyScript : MonoBehaviour
     {
         if (col.gameObject.tag == "Player")
         {
-            Debug.Log("接触");
             col.gameObject.SendMessage("EnemyDamage");
         }
     }

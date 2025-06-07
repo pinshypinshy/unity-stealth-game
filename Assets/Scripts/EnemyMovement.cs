@@ -12,6 +12,9 @@ public class EnemyMovement : MonoBehaviour
     private bool isChasing = false;
     private float detectionRadius = 16f;
     private float fieldOfViewAngle = 120f;
+    private Quaternion defaultRotation;
+    private bool isDefaultRotation = false;
+
 
     NavMeshAgent agent;
     // Start is called before the first frame update
@@ -19,6 +22,7 @@ public class EnemyMovement : MonoBehaviour
     {
         player = GameObject.Find("Player").GetComponent<Transform>();
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+        defaultRotation = transform.rotation;
     }
 
     // Update is called once per frame
@@ -31,6 +35,7 @@ public class EnemyMovement : MonoBehaviour
             if (IsPlayerInSight()) //追跡を開始
             {
                 isChasing = true;
+                isDefaultRotation = false;
                 agent.SetDestination(player.position);
             }
             else //巡回を継続
@@ -65,14 +70,35 @@ public class EnemyMovement : MonoBehaviour
                 GoToNextPatrolPoint();
             }
         }
+        
     }
 
     void GoToNextPatrolPoint()
     {
-        if (patrolPoints.Length <= 1) return;
+        if (patrolPoints.Length == 0) return;
+        if (patrolPoints.Length == 1)
+        {
+            if (!isDefaultRotation) ReturnDefaultRatation();
+        }
 
         agent.SetDestination(patrolPoints[currentPatrolIndex].position);
         currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
+    }
+
+    void ReturnDefaultRatation()
+    {
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation,
+            defaultRotation,
+            120f * Time.deltaTime
+        );
+
+        // 一致したら終了
+        if (Quaternion.Angle(transform.rotation, defaultRotation) < 1f)
+        {
+            transform.rotation = defaultRotation;
+            isDefaultRotation = true;
+        }
     }
 
     bool IsPlayerInSight()

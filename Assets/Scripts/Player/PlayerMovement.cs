@@ -18,6 +18,8 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        SetSpeed();
+
         float horizontal = Input.GetAxisRaw("Horizontal"); // A/D or ←/→
         float vertical = Input.GetAxisRaw("Vertical");     // W/S or ↑/↓
 
@@ -50,6 +52,20 @@ public class PlayerMovement : MonoBehaviour
             // プレイヤーの向きを移動方向に合わせる（オプション）
             Quaternion targetRotation = Quaternion.LookRotation(moveDir);
             rb.rotation = Quaternion.Slerp(rb.rotation, targetRotation, 1f * Time.fixedDeltaTime);
+        }
+    }
+
+    void SetSpeed()
+    {
+        if (PlayerScript.isInBox)
+        {
+            walkSpeed = 1f;
+            runSpeed = 120f;
+        }
+        else
+        {
+            walkSpeed = 3f;
+            runSpeed = 5f;
         }
     }
 }
