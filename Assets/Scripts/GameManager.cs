@@ -25,8 +25,8 @@ public class GameManager : MonoBehaviour
 
     public void GameClear()
     {
-        UI.GameClear();
-        Time.timeScale = 0;
+        //UI.GameClear();
+        //Time.timeScale = 0;
     }
 
     public void Initialize()
