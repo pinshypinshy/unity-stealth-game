@@ -9,6 +9,8 @@ public class GoalScript : MonoBehaviour
     private Camera mainCamera;
     [SerializeField] private GameObject greenCrystalPrefab;
     GameManager gameManager;
+    
+    int goalCrystalNumber = 3;
 
     // Start is called before the first frame update
     void Start()
@@ -50,11 +52,24 @@ public class GoalScript : MonoBehaviour
         {
             if (PlayerScript.ownedItems["GreenCrystal"] >= 1)
             {
+                //プレイヤーのインベントリから消す
                 PlayerScript.ownedItems["GreenCrystal"] -= 1;
                 putButton.SetActive(false);
-                Vector3 putPos = transform.position + new Vector3(0, 0.75f, 0);
-                Instantiate(greenCrystalPrefab, putPos, Quaternion.identity);
-                gameManager.GameClear();
+                //Vector3 putPos = transform.position + new Vector3(0, 0.75f, 0);
+                //Instantiate(greenCrystalPrefab, putPos, Quaternion.identity);
+                //結晶を預ける
+                if (PlayerScript.depositedItem.ContainsKey("GreenCrystal"))
+                {
+                    PlayerScript.depositedItem["GreenCrystal"] += 1;
+                    if (PlayerScript.depositedItem["GreenCrystal"] == goalCrystalNumber)
+                    {
+                        gameManager.GameClear();
+                    }
+                }
+                else
+                {
+                    PlayerScript.depositedItem["GreenCrystal"] = 1;
+                }
             }
         }
     }

@@ -28,4 +28,10 @@ public class GameManager : MonoBehaviour
         UI.GameClear();
         Time.timeScale = 0;
     }
+
+    public void Initialize()
+    {
+        PlayerScript.hp = PlayerScript.defaultHp;
+        PlayerScript.ownedItems = PlayerScript.defaultOwnedItems;
+    }
 }

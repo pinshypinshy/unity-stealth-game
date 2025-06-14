@@ -2,11 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CrystalScript : MonoBehaviour
+public class ItemGetScript : MonoBehaviour
 {
     private Transform player;
     private Camera mainCamera;
     UIController UI;
+    public string itemName;
     // Start is called before the first frame update
     void Start()
     {
@@ -27,26 +28,11 @@ public class CrystalScript : MonoBehaviour
         // 条件を満たしていればボタンを表示
         if (isVisible && distance <= 2.0f)
         {
-            UI.getButton.gameObject.SetActive(true);
+            UI.ShowGetButton(this.gameObject);
         }
         else
         {
-            UI.getButton.gameObject.SetActive(false);
-        }
-    }
-
-    public void touchedGetButton()
-    {
-        UI.getButton.gameObject.SetActive(false);
-        Destroy(this.gameObject);
-
-        if (PlayerScript.ownedItems.ContainsKey("GreenCrystal"))
-        {
-            PlayerScript.ownedItems["GreenCrystal"] += 1;
-        }
-        else
-        {
-            PlayerScript.ownedItems["GreenCrystal"] = 1;
+            UI.HideGetButton(this.gameObject);
         }
     }
 }

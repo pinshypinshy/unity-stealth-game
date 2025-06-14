@@ -38,18 +38,17 @@ public class EnemyMovement : MonoBehaviour
                 isDefaultRotation = false;
                 agent.SetDestination(player.position);
             }
-            else //巡回を継続
+            if (!agent.pathPending && agent.remainingDistance < 0.5f)
             {
-                if (!agent.pathPending && agent.remainingDistance < 0.5f)
-                {
-                    GoToNextPatrolPoint();
-                }
+                if (isChasing) agent.SetDestination(player.position);
+                else GoToNextPatrolPoint();
             }
         }
         else
         {
             if (isChasing) //追跡を終了
             {
+                Debug.Log(gameObject.name + ": " + distanceToPlayer.ToString("C2") + ">" + detectionRadius.ToString("C2"));
                 isChasing = false;
 
                 if (patrolPoints.Length >= 2)
@@ -65,7 +64,7 @@ public class EnemyMovement : MonoBehaviour
                     agent.ResetPath();
                 }
             }
-            if (!agent.pathPending && agent.remainingDistance < 0.5f) //巡回を継続
+            if (!agent.pathPending && agent.remainingDistance < 0.3f) //巡回を継続
             {
                 GoToNextPatrolPoint();
             }
