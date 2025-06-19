@@ -19,6 +19,12 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        foreach (var itemName in PlayerScript.ownedItems)
+        {
+            string ownedKey = "ownedItems_" + itemName;
+            PlayerPrefs.DeleteKey(ownedKey);
+        }
+        PlayerScript.ownedItems = PlayerScript.defaultOwnedItems;
         UI.GameOver();
         Time.timeScale = 0;
     }
@@ -33,5 +39,11 @@ public class GameManager : MonoBehaviour
     {
         PlayerScript.hp = PlayerScript.defaultHp;
         PlayerScript.ownedItems = PlayerScript.defaultOwnedItems;
+    }
+
+    public void CompletelyInitialize()
+    {
+        Initialize();
+        PlayerPrefs.DeleteAll();
     }
 }

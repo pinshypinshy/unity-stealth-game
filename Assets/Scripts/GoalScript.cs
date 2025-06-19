@@ -58,17 +58,17 @@ public class GoalScript : MonoBehaviour
                 //Vector3 putPos = transform.position + new Vector3(0, 0.75f, 0);
                 //Instantiate(greenCrystalPrefab, putPos, Quaternion.identity);
                 //結晶を預ける
-                if (PlayerScript.depositedItem.ContainsKey("GreenCrystal"))
+                if (PlayerScript.depositedItems.ContainsKey("GreenCrystal"))
                 {
-                    PlayerScript.depositedItem["GreenCrystal"] += 1;
-                    if (PlayerScript.depositedItem["GreenCrystal"] == goalCrystalNumber)
+                    PlayerScript.depositedItems["GreenCrystal"] += 1;
+                    if (PlayerScript.depositedItems["GreenCrystal"] == goalCrystalNumber)
                     {
                         gameManager.GameClear();
                     }
                 }
                 else
                 {
-                    PlayerScript.depositedItem["GreenCrystal"] = 1;
+                    PlayerScript.depositedItems["GreenCrystal"] = 1;
                 }
             }
         }

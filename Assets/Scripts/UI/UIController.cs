@@ -1,0 +1,443 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using static ItemUtil;
+
+public class UIController : MonoBehaviour
+{
+    //ゲーム結果
+    [SerializeField] private Text gameOverText;
+    [SerializeField] private Text gameClearText;
+    [SerializeField] private Image resultBackground;
+    [SerializeField] private Button retryButton;
+    [SerializeField] private Button resetButton;
+    //敵アラート
+    [SerializeField] private Image alartImageUpper;
+    [SerializeField] private Image alartImageDowner;
+    float alartSpeed = 0.6f;
+    public bool speedUp;
+    float maxAlpha = 50 / 255f;
+    public bool isChasing;
+    bool wasChasing = false;
+    float chaseStartTime;
+    float fadeOutSpeed = 2f;
+    float currentAlpha = 0f;
+    //アイテムボタン
+    bool isVisibleItemView;
+    [SerializeField] private Button itemButton;
+    [SerializeField] private Image itemView;
+    [SerializeField] private Text itemButtonText;
+    [SerializeField] private Text itemListText;
+    //ゲットボタン
+    public Button getButton;
+    private GameObject currentTarget;
+    //預ける処理
+    [SerializeField] private ScrollRect ownedView;
+    [SerializeField] private RectTransform ownedContent;
+    [SerializeField] private ScrollRect depositedView;
+    [SerializeField] private RectTransform depositedContent;
+    [SerializeField] private GameObject itemCellPrefab;
+    [SerializeField] private GameObject depositedTitle;
+    [SerializeField] private GameObject ownedTitle;
+    [SerializeField] private GameObject closeDepositButton;
+    [SerializeField] private Button depositButton;
+    bool isShowingView = false;
+    //売る処理
+    [SerializeField] private ScrollRect sellView;
+    [SerializeField] private RectTransform sellContent;
+    [SerializeField] private GameObject sellTitle;
+    [SerializeField] private GameObject sellConfirmButton;
+    [SerializeField] private GameObject cancelSellButton;
+    [SerializeField] private Button sellButton;
+    public Text priceDescriptionText;
+    public string selectedCrystal = "";
+    //買う処理
+    [SerializeField] private ScrollRect buyView;
+    [SerializeField] private RectTransform buyContent;
+    [SerializeField] private GameObject buyTitle;
+    [SerializeField] private GameObject buyConfirmButton;
+    [SerializeField] private GameObject cancelBuyButton;
+    [SerializeField] private Button buyButton;
+    //コイン
+    [SerializeField] private Text coinText;
+    private GameManager gameManager;
+
+    void Start()
+    {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        if (SceneManager.GetActiveScene().name != "Floor_1")
+        {
+            Debug.Log("このシーンでは敵アラートは表示しません");
+        }
+        if (SceneManager.GetActiveScene().name == "CrystalDepot")
+        {
+            coinText.text = "コイン: " + PlayerScript.coins;
+        }
+    }
+
+    void Update()
+    {
+        if (SceneManager.GetActiveScene().name == "Floor_1") EnemyAlart();
+    }
+
+    public void GameOver()
+    {
+        gameOverText.gameObject.SetActive(true);
+        resultBackground.gameObject.SetActive(true);
+        retryButton.gameObject.SetActive(true);
+        resetButton.gameObject.SetActive(true);
+    }
+
+    public void GameClear()
+    {
+        gameClearText.gameObject.SetActive(true);
+        resultBackground.gameObject.SetActive(true);
+        retryButton.gameObject.SetActive(true);
+    }
+
+    public void touchedRetryButton()
+    {
+        SceneManager.LoadScene("Floor_1");
+        Time.timeScale = 1;
+        gameManager.Initialize();
+    }
+
+    public void touchedResetButton()
+    {
+        SceneManager.LoadScene("Floor_1");
+        Time.timeScale = 1;
+        gameManager.CompletelyInitialize();
+    }
+
+    public void EnemyAlart()
+    {
+        if (speedUp) alartSpeed = 0.9f;
+        else alartSpeed = 0.6f;
+
+        if (isChasing)
+        {
+            if (!wasChasing)
+            {
+                chaseStartTime = Time.time;
+                wasChasing = true;
+            }
+            currentAlpha = Mathf.PingPong((Time.time - chaseStartTime) * alartSpeed, maxAlpha);
+        }
+        else
+        {
+            if (wasChasing)
+            {
+                wasChasing = false;
+            }
+            currentAlpha = Mathf.MoveTowards(currentAlpha, 0f, fadeOutSpeed * Time.deltaTime);
+        }
+
+        Color c = alartImageUpper.color;
+        c.a = currentAlpha;
+        alartImageUpper.color = c;
+        alartImageDowner.color = c;
+    }
+
+    public void touchedItemsButton()
+    {
+        if (!isVisibleItemView)
+        {
+            HideAllActionButton();
+            isShowingView = true;
+            isVisibleItemView = true;
+            itemButtonText.text = "閉じる";
+            itemView.gameObject.SetActive(true);
+            itemListText.gameObject.SetActive(true);
+            itemListText.text = SearchOwnedItems();
+        }
+        else
+        {
+            isShowingView = false;
+            isVisibleItemView = false;
+            itemButtonText.text = "アイテム";
+            itemView.gameObject.SetActive(false);
+            itemListText.gameObject.SetActive(false);
+        }
+    }
+
+    string SearchOwnedItems()
+    {
+        if (PlayerScript.ownedItems.Count == 0)
+        {
+            return "アイテムがありません。";
+        }
+
+        string newText = "";
+        foreach (KeyValuePair<string, int> pair in PlayerScript.ownedItems)
+        {
+            newText += pair.Key + " " + pair.Value.ToString() + "\n";
+        }
+        return newText;
+    }
+
+    public void ShowAnyButton(GameObject target, ButtonType buttonType)
+    {
+        if (currentTarget != null && currentTarget != target)
+            return;
+        if (isShowingView)
+            return;
+
+        if (buttonType == ButtonType.getButton)
+        {
+            HideAllActionButton();
+            getButton.gameObject.SetActive(true);
+        }
+        if (buttonType == ButtonType.brokerButton)
+        {
+            HideAllActionButton();
+            depositButton.gameObject.SetActive(true);
+            sellButton.gameObject.SetActive(true);
+            buyButton.gameObject.SetActive(true);
+        }
+        currentTarget = target;
+    }
+
+    public void HideAnyButton(GameObject target)
+    {
+        if (currentTarget == target)
+        {
+            HideAllActionButton();
+            currentTarget = null;
+        }
+    }
+
+    void HideAllActionButton()
+    {
+        if (getButton != null)
+            getButton.gameObject.SetActive(false);
+        if (depositButton != null)
+            depositButton.gameObject.SetActive(false);
+        if (sellButton != null)
+            sellButton.gameObject.SetActive(false);
+        if (buyButton != null)
+            buyButton.gameObject.SetActive(false);
+    }
+
+    void SetActive_AllMainUI(bool isActive)
+    {
+        itemButton.gameObject.SetActive(isActive);
+        coinText.gameObject.SetActive(isActive);
+    }
+
+    public void touchedGetButton()
+    {
+        getButton.gameObject.SetActive(false);
+        string itemName = currentTarget.GetComponent<ItemGetScript>().itemName;
+        string itemID = currentTarget.GetComponent<ItemGetScript>().itemID;
+        Destroy(currentTarget);
+        currentTarget = null;
+
+        if (PlayerScript.ownedItems.ContainsKey(itemName))
+        {
+            PlayerScript.ownedItems[itemName] += 1;
+        }
+        else
+        {
+            PlayerScript.ownedItems[itemName] = 1;
+        }
+
+        PlayerPrefs.SetInt(itemID, 1);
+        PlayerPrefs.SetInt("ownedItems_" + itemName, PlayerScript.ownedItems[itemName]);
+    }
+
+    public void touchedDepositButton()
+    {
+        SetActive_AllMainUI(false);
+        HideAllActionButton();
+        isShowingView = true;
+        SetActive_DepositUI(true);
+        RefreshAllCell_deposit();
+    }
+
+    public void CloseDepositView()
+    {
+        SetActive_AllMainUI(true);
+        isShowingView = false;
+        SetActive_DepositUI(false);
+        ClearContent(ownedContent);
+        ClearContent(depositedContent);
+    }
+
+    void SetActive_DepositUI(bool isActive)
+    {
+        ownedView.gameObject.SetActive(isActive);
+        depositedView.gameObject.SetActive(isActive);
+        ownedTitle.SetActive(isActive);
+        depositedTitle.SetActive(isActive);
+        closeDepositButton.SetActive(isActive);
+    }
+
+    public void touchedSellButton()
+    {
+        SetActive_AllMainUI(false);
+        HideAllActionButton();
+        coinText.gameObject.SetActive(true);
+        isShowingView = true;
+        SetActive_SellUI(true);
+        RefreshAllCell_sell();
+    }
+
+    public void CloseSellView()
+    {
+        SetActive_AllMainUI(true);
+        isShowingView = false;
+        SetActive_SellUI(false);
+        ClearContent(sellContent);
+        selectedCrystal = "";
+    }
+
+    public void touchedSellConfirmButton()
+    {
+        if (selectedCrystal == "")
+            return;
+        PlayerScript.ownedItems[selectedCrystal] -= 1;
+
+        ItemList itemList = StringToItemList(selectedCrystal);
+        PlayerScript.coins += GetItemPrice(itemList);
+        PlayerPrefs.SetInt("coins", PlayerScript.coins);
+        coinText.text = "コイン: " + PlayerScript.coins;
+
+        if (PlayerScript.ownedItems[selectedCrystal] <= 0)
+        {
+            PlayerScript.ownedItems.Remove(selectedCrystal);
+            selectedCrystal = "";
+        }
+
+        RefreshAllCell_sell();
+
+        string ownedKey = "ownedItems_" + selectedCrystal;
+        if (PlayerScript.ownedItems.ContainsKey(selectedCrystal))
+            PlayerPrefs.SetInt(ownedKey, PlayerScript.ownedItems[selectedCrystal]);
+        else
+            PlayerPrefs.DeleteKey(ownedKey);
+    }
+
+    void SetActive_SellUI(bool isActive)
+    {
+        sellView.gameObject.SetActive(isActive);
+        sellTitle.SetActive(isActive);
+        sellConfirmButton.SetActive(isActive);
+        cancelSellButton.SetActive(isActive);
+        priceDescriptionText.gameObject.SetActive(isActive);
+    }
+
+    public void toucedBuyButton()
+    {
+        SetActive_AllMainUI(false);
+        HideAllActionButton();
+        isShowingView = true;
+        SetActive_BuyUI(true);
+    }
+
+    public void closeBuyView()
+    {
+        SetActive_AllMainUI(true);
+        isShowingView = false;
+        SetActive_BuyUI(false);
+    }
+
+    public void toucedBuyConfirmButton()
+    {
+        
+    }
+
+    void SetActive_BuyUI(bool isActive)
+    {
+        buyView.gameObject.SetActive(isActive);
+        buyTitle.SetActive(isActive);
+        buyConfirmButton.SetActive(isActive);
+        cancelBuyButton.SetActive(isActive);
+    }
+
+    void ClearContent(RectTransform content)
+    {
+        foreach (Transform child in content)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+
+    void RefreshAllCell_deposit()
+    {
+        ClearContent(ownedContent);
+        ClearContent(depositedContent);
+
+        foreach (var item in PlayerScript.ownedItems)
+        {
+            CreateCell_deposit(item.Key, item.Value, true, ownedContent);
+        }
+
+        foreach (var item in PlayerScript.depositedItems)
+        {
+            CreateCell_deposit(item.Key, item.Value, false, depositedContent);
+        }
+    }
+
+    void CreateCell_deposit(string name, int count, bool isOwned, RectTransform parent)
+    {
+        GameObject cellObj = Instantiate(itemCellPrefab, parent);
+        ItemCell cell = cellObj.GetComponent<ItemCell>();
+        cell.cellType = CellType.deposit;
+        cell.Initialize_deposit(name, count, isOwned, this);
+    }
+
+    public void TransferItem_deposit(string name, bool fromOwned)
+    {
+        Dictionary<string, int> source = fromOwned ? PlayerScript.ownedItems : PlayerScript.depositedItems;
+        Dictionary<string, int> target = fromOwned ? PlayerScript.depositedItems : PlayerScript.ownedItems;
+
+        if (!source.ContainsKey(name))
+            return;
+
+        source[name] -= 1;
+        if (source[name] <= 0)
+        {
+            source.Remove(name);
+        }
+
+        if (target.ContainsKey(name))
+            target[name] += 1;
+        else
+            target[name] = 1;
+
+        string ownedKey = "ownedItems_" + name;
+        string depositedKey = "depositedItems_" + name;
+        if (PlayerScript.ownedItems.ContainsKey(name))
+            PlayerPrefs.SetInt(ownedKey, PlayerScript.ownedItems[name]);
+        else
+            PlayerPrefs.DeleteKey(ownedKey);
+
+        if (PlayerScript.depositedItems.ContainsKey(name))
+            PlayerPrefs.SetInt(depositedKey, PlayerScript.depositedItems[name]);
+        else
+            PlayerPrefs.DeleteKey(depositedKey);
+
+        RefreshAllCell_deposit();
+    }
+
+    void RefreshAllCell_sell()
+    {
+        ClearContent(sellContent);
+        priceDescriptionText.text = "";
+
+        foreach (var item in PlayerScript.ownedItems)
+        {
+            CreateCell_sell(item.Key, item.Value, sellContent);
+        }
+    }
+
+    void CreateCell_sell(string name, int count, RectTransform parent)
+    {
+        GameObject cellObj = Instantiate(itemCellPrefab, parent);
+        ItemCell cell = cellObj.GetComponent<ItemCell>();
+        cell.cellType = CellType.sell;
+        cell.Initialize_sell(name, count, this);
+    }
+}

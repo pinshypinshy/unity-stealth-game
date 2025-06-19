@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerCamera : MonoBehaviour
 {
     [SerializeField] private GameObject mainCamera;
-    float mouseSensitivity = 1000f;
+    float mouseSensitivity = 600f;
 
     private float xRotation = 0f;
 

@@ -8,12 +8,23 @@ public class ItemGetScript : MonoBehaviour
     private Camera mainCamera;
     UIController UI;
     public string itemName;
+    public string itemID; //(ex)item_GreenCrystal001
+
     // Start is called before the first frame update
     void Start()
     {
         player = GameObject.Find("Player").GetComponent<Transform>();
         mainCamera = Camera.main;
         UI = GameObject.Find("UIController").GetComponent<UIController>();
+
+        if (PlayerPrefs.GetInt(itemID) != 1)
+        {
+            this.gameObject.SetActive(true);
+        }
+        else
+        {
+            this.gameObject.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -28,11 +39,11 @@ public class ItemGetScript : MonoBehaviour
         // 条件を満たしていればボタンを表示
         if (isVisible && distance <= 2.0f)
         {
-            UI.ShowGetButton(this.gameObject);
+            UI.ShowAnyButton(this.gameObject, ButtonType.getButton);
         }
         else
         {
-            UI.HideGetButton(this.gameObject);
+            UI.HideAnyButton(this.gameObject);
         }
     }
 }

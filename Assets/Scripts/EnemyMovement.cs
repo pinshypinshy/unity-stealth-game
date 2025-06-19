@@ -14,6 +14,7 @@ public class EnemyMovement : MonoBehaviour
     private float fieldOfViewAngle = 120f;
     private Quaternion defaultRotation;
     private bool isDefaultRotation = false;
+    UIController UI;
 
 
     NavMeshAgent agent;
@@ -23,6 +24,7 @@ public class EnemyMovement : MonoBehaviour
         player = GameObject.Find("Player").GetComponent<Transform>();
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         defaultRotation = transform.rotation;
+        UI = GameObject.Find("UIController").GetComponent<UIController>();
     }
 
     // Update is called once per frame
@@ -35,8 +37,11 @@ public class EnemyMovement : MonoBehaviour
             if (IsPlayerInSight()) //追跡を開始
             {
                 isChasing = true;
+                UI.isChasing = true;
                 isDefaultRotation = false;
                 agent.SetDestination(player.position);
+                if (distanceToPlayer <= detectionRadius * 0.4) UI.speedUp = true;
+                else UI.speedUp = false;
             }
             if (!agent.pathPending && agent.remainingDistance < 0.5f)
             {
@@ -48,8 +53,9 @@ public class EnemyMovement : MonoBehaviour
         {
             if (isChasing) //追跡を終了
             {
-                Debug.Log(gameObject.name + ": " + distanceToPlayer.ToString("C2") + ">" + detectionRadius.ToString("C2"));
+                //Debug.Log(gameObject.name + ": " + distanceToPlayer.ToString("C2") + ">" + detectionRadius.ToString("C2"));
                 isChasing = false;
+                UI.isChasing = false;
 
                 if (patrolPoints.Length >= 2)
                 {
@@ -109,9 +115,9 @@ public class EnemyMovement : MonoBehaviour
         {
             // 正面方向に入ってる
             RaycastHit hit;
-            if (Physics.Raycast(transform.position + Vector3.up, directionToPlayer.normalized, out hit, detectionRadius))
+            if (Physics.Raycast(transform.position + Vector3.up + transform.forward * 0.5f, directionToPlayer.normalized, out hit, detectionRadius))
             {
-                if (hit.transform == player)
+                if (hit.collider.CompareTag("Player"))
                 {
                     // Ray がプレイヤーに届いた＝視界に障害物がない
                     return true;
