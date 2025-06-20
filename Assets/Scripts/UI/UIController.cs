@@ -13,6 +13,7 @@ public class UIController : MonoBehaviour
     [SerializeField] private Image resultBackground;
     [SerializeField] private Button retryButton;
     [SerializeField] private Button resetButton;
+    [SerializeField] private Button resetButton_clear;
     //敵アラート
     [SerializeField] private Image alartImageUpper;
     [SerializeField] private Image alartImageDowner;
@@ -60,8 +61,20 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject buyConfirmButton;
     [SerializeField] private GameObject cancelBuyButton;
     [SerializeField] private Button buyButton;
+    [SerializeField] private Text itemDescriptionText;
+    public string selectedItem = "";
     //コイン
     [SerializeField] private Text coinText;
+    //パスコード
+    [SerializeField] private Button passcodeButton;
+    [SerializeField] private Text passcodeText;
+    [SerializeField] private Image passcodeTextBackground;
+    [SerializeField] private GameObject keybord;
+    [SerializeField] private Text ErrorMessageText;
+    [SerializeField] private GameObject closePasscodeButton;
+    int currentDigit = 0;
+    int currentCode = 0;
+    [SerializeField] private GameObject secretWall;
     private GameManager gameManager;
 
     void Start()
@@ -94,7 +107,7 @@ public class UIController : MonoBehaviour
     {
         gameClearText.gameObject.SetActive(true);
         resultBackground.gameObject.SetActive(true);
-        retryButton.gameObject.SetActive(true);
+        resetButton_clear.gameObject.SetActive(true);
     }
 
     public void touchedRetryButton()
@@ -196,6 +209,11 @@ public class UIController : MonoBehaviour
             sellButton.gameObject.SetActive(true);
             buyButton.gameObject.SetActive(true);
         }
+        if (buttonType == ButtonType.passcodeButton)
+        {
+            HideAllActionButton();
+            passcodeButton.gameObject.SetActive(true);
+        }
         currentTarget = target;
     }
 
@@ -218,12 +236,15 @@ public class UIController : MonoBehaviour
             sellButton.gameObject.SetActive(false);
         if (buyButton != null)
             buyButton.gameObject.SetActive(false);
+        if (passcodeButton != null)
+            passcodeButton.gameObject.SetActive(false);
     }
 
     void SetActive_AllMainUI(bool isActive)
     {
         itemButton.gameObject.SetActive(isActive);
-        coinText.gameObject.SetActive(isActive);
+        if (coinText != null)
+            coinText.gameObject.SetActive(isActive);
     }
 
     public void touchedGetButton()
@@ -243,6 +264,11 @@ public class UIController : MonoBehaviour
             PlayerScript.ownedItems[itemName] = 1;
         }
 
+        if (itemName == "RedCrystal")
+        {
+            gameManager.GameClear();
+            return;
+        }
         PlayerPrefs.SetInt(itemID, 1);
         PlayerPrefs.SetInt("ownedItems_" + itemName, PlayerScript.ownedItems[itemName]);
     }
@@ -307,7 +333,6 @@ public class UIController : MonoBehaviour
         if (PlayerScript.ownedItems[selectedCrystal] <= 0)
         {
             PlayerScript.ownedItems.Remove(selectedCrystal);
-            selectedCrystal = "";
         }
 
         RefreshAllCell_sell();
@@ -317,6 +342,7 @@ public class UIController : MonoBehaviour
             PlayerPrefs.SetInt(ownedKey, PlayerScript.ownedItems[selectedCrystal]);
         else
             PlayerPrefs.DeleteKey(ownedKey);
+        selectedCrystal = "";
     }
 
     void SetActive_SellUI(bool isActive)
@@ -332,8 +358,10 @@ public class UIController : MonoBehaviour
     {
         SetActive_AllMainUI(false);
         HideAllActionButton();
+        coinText.gameObject.SetActive(true);
         isShowingView = true;
         SetActive_BuyUI(true);
+        RefreshAllCell_buy();
     }
 
     public void closeBuyView()
@@ -341,11 +369,37 @@ public class UIController : MonoBehaviour
         SetActive_AllMainUI(true);
         isShowingView = false;
         SetActive_BuyUI(false);
+        selectedItem = "";
+        itemDescriptionText.text = "";
     }
 
     public void toucedBuyConfirmButton()
     {
-        
+        if (selectedItem == "") return;
+
+        if (PlayerScript.coins < 500)
+        {
+            itemDescriptionText.text = "コインが足りません";
+            return;
+        }
+
+        if (selectedItem == "暗証番号")
+        {
+            int code = Random.Range(1000, 10000);
+            PlayerScript.ownedItems["暗証番号"] = code;
+            PlayerPrefs.SetInt("passcode", code);
+
+            PlayerScript.coins -= 500;
+            PlayerPrefs.SetInt("coins", PlayerScript.coins);
+            coinText.text = "コイン: " + PlayerScript.coins;
+        }
+        else
+        {
+            Debug.Log("設定されていないアイテム");
+        }
+
+        RefreshAllCell_buy();
+        itemDescriptionText.text = "暗証番号はアイテム一覧で確認できます";
     }
 
     void SetActive_BuyUI(bool isActive)
@@ -354,6 +408,7 @@ public class UIController : MonoBehaviour
         buyTitle.SetActive(isActive);
         buyConfirmButton.SetActive(isActive);
         cancelBuyButton.SetActive(isActive);
+        itemDescriptionText.gameObject.SetActive(isActive);
     }
 
     void ClearContent(RectTransform content)
@@ -439,5 +494,79 @@ public class UIController : MonoBehaviour
         ItemCell cell = cellObj.GetComponent<ItemCell>();
         cell.cellType = CellType.sell;
         cell.Initialize_sell(name, count, this);
+    }
+
+    void RefreshAllCell_buy()
+    {
+        ClearContent(buyContent);
+        itemDescriptionText.text = "";
+
+        if (PlayerPrefs.GetInt("passcode", 0) == 0)
+        {
+            CreateCell_buy("暗証番号", 500, buyContent);
+        }
+    }
+
+    void CreateCell_buy(string name, int coin, RectTransform parent)
+    {
+        GameObject cellObj = Instantiate(itemCellPrefab, parent);
+        ItemCell cell = cellObj.GetComponent<ItemCell>();
+        cell.cellType = CellType.buy;
+        cell.Initialize_buy(name, coin, this);
+    }
+
+    public void touchedPasscodeButton()
+    {
+        SetActive_AllMainUI(false);
+        isShowingView = true;
+        HideAllActionButton();
+        SetActive_PasscodeUI(true);
+        ErrorMessageText.text = "";
+    }
+
+    public void closePasscodeView()
+    {
+        currentDigit = 0;
+        currentCode = 0;
+        ErrorMessageText.text = "";
+        passcodeText.text = "";
+        SetActive_PasscodeUI(false);
+        isShowingView = false;
+    }
+
+    void SetActive_PasscodeUI(bool isActive)
+    {
+        passcodeText.gameObject.SetActive(isActive);
+        passcodeTextBackground.gameObject.SetActive(isActive);
+        keybord.SetActive(isActive);
+        ErrorMessageText.gameObject.SetActive(isActive);
+        closePasscodeButton.SetActive(isActive);
+    }
+
+    public void touchedKeybord(int number)
+    {
+        ErrorMessageText.text = "";
+        if (number == 0 && currentDigit == 0)
+        {
+            ErrorMessageText.text = "最初に0は入力できません";
+            return;
+        }
+        currentDigit += 1;
+        currentCode = currentCode * 10 + number;
+        passcodeText.text = currentCode.ToString();
+        if (currentDigit == 4)
+        {
+            if (currentCode == PlayerPrefs.GetInt("passcode", 0))
+            {
+                Destroy(secretWall);
+                closePasscodeView();
+            }
+            else
+            {
+                currentDigit = 0;
+                currentCode = 0;
+                ErrorMessageText.text = "パスコードが違います";
+            }
+        }
     }
 }

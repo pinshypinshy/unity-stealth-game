@@ -8,6 +8,7 @@ public class PlayerScript : MonoBehaviour
     public static int defaultHp = 3;
     public static int coins = 0;
     public static bool isInBox = false;
+    bool damaged = false;
     public static Dictionary<string, int> ownedItems = new Dictionary<string, int>();
     public static Dictionary<string, int> defaultOwnedItems = new Dictionary<string, int>();
     public static Dictionary<string, int> depositedItems = new Dictionary<string, int>();
@@ -21,13 +22,18 @@ public class PlayerScript : MonoBehaviour
         foreach (string itemName in itemNames)
         {
             int ownedCount = PlayerPrefs.GetInt($"ownedItems_{itemName}", 0);
-            if (ownedCount > 0)
+            if (ownedCount != 0)
                 ownedItems[itemName] = ownedCount;
             int depositedCount = PlayerPrefs.GetInt($"depositedItems_{itemName}", 0);
-            if (depositedCount > 0)
+            if (depositedCount != 0)
                 depositedItems[itemName] = depositedCount;
         }
 
+        if (PlayerPrefs.GetInt("passcode", 0) != 0)
+        {
+            ownedItems["暗証番号"] = PlayerPrefs.GetInt("passcord", 0);
+            Debug.Log("暗証番号"+ownedItems["暗証番号"]);
+        }
         coins = PlayerPrefs.GetInt("coins", 0);
     }
 
@@ -39,13 +45,16 @@ public class PlayerScript : MonoBehaviour
 
     void EnemyDamage()
     {
+        if (damaged) return;
         StartCoroutine(MinusHp());
+        damaged = true;
     }
 
     IEnumerator MinusHp()
     {
         yield return new WaitForSeconds(0.5f);
         hp--;
+        damaged = false;
         Debug.Log("HP: " + hp);
         if (hp <= 0)
         {

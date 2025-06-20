@@ -35,6 +35,15 @@ public class ItemCell : MonoBehaviour
         itemCountText.text = $"x{itemCount}";
     }
 
+    public void Initialize_buy(string name, int coin, UIController controller)
+    {
+        itemName = name;
+        UI = controller;
+
+        itemNameText.text = itemName;
+        itemCountText.text = $"{coin}コイン";
+    }
+
     public void OnClick()
     {
         if (cellType == CellType.deposit)
@@ -45,6 +54,10 @@ public class ItemCell : MonoBehaviour
             ItemList itemList = StringToItemList(itemName);
             int price = GetItemPrice(itemList);
             UI.priceDescriptionText.text = price.ToString() + "コインで売る";
+        }
+        if (cellType == CellType.buy)
+        {
+            UI.selectedItem = itemName;
         }
     }
 }

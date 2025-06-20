@@ -5,5 +5,6 @@ using UnityEngine;
 public enum ButtonType
 {
     getButton,
-    brokerButton
+    brokerButton,
+    passcodeButton
 }
