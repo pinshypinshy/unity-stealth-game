@@ -19,9 +19,10 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        foreach (var itemName in PlayerScript.ownedItems)
+        foreach (var item in PlayerScript.ownedItems)
         {
-            string ownedKey = "ownedItems_" + itemName;
+            if (item.Key == "暗証番号") continue;
+            string ownedKey = "ownedItems_" + item.Key;
             PlayerPrefs.DeleteKey(ownedKey);
         }
         PlayerScript.ownedItems = PlayerScript.defaultOwnedItems;

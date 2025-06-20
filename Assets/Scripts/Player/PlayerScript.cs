@@ -31,7 +31,7 @@ public class PlayerScript : MonoBehaviour
 
         if (PlayerPrefs.GetInt("passcode", 0) != 0)
         {
-            ownedItems["暗証番号"] = PlayerPrefs.GetInt("passcord", 0);
+            ownedItems["暗証番号"] = PlayerPrefs.GetInt("passcode", 0);
             Debug.Log("暗証番号"+ownedItems["暗証番号"]);
         }
         coins = PlayerPrefs.GetInt("coins", 0);

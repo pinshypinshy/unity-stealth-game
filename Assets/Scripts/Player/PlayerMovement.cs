@@ -9,10 +9,12 @@ public class PlayerMovement : MonoBehaviour
     public Transform cameraTransform;
 
     private Rigidbody rb;
+    private Animator animator;
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -48,11 +50,27 @@ public class PlayerMovement : MonoBehaviour
             Vector3 velocity = moveDir * currentSpeed;
 
             rb.MovePosition(rb.position + velocity * Time.fixedDeltaTime);
+            //rb.velocity = velocity;
 
             // プレイヤーの向きを移動方向に合わせる（オプション）
             Quaternion targetRotation = Quaternion.LookRotation(moveDir);
             rb.rotation = Quaternion.Slerp(rb.rotation, targetRotation, 1f * Time.fixedDeltaTime);
+
+
         }
+        else
+        {
+            //rb.velocity = Vector3.zero;
+        }
+
+        
+        /*
+        animator.SetFloat("Speed", rb.velocity.magnitude);
+
+        float rawSpeed = rb.velocity.magnitude;
+
+        Debug.Log($"[AnimDebug] Velocity: {rb.velocity}, Magnitude: {rawSpeed}, AnimatorSpeed: {animator.GetFloat("Speed")}");
+        */
     }
 
     void SetSpeed()
@@ -60,7 +78,7 @@ public class PlayerMovement : MonoBehaviour
         if (PlayerScript.isInBox)
         {
             walkSpeed = 1f;
-            runSpeed = 120f;
+            runSpeed = 1f;
         }
         else
         {

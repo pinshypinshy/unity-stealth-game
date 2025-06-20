@@ -7,6 +7,8 @@ using static ItemUtil;
 
 public class UIController : MonoBehaviour
 {
+    //HP
+    [SerializeField] private Text hpText;
     //ゲーム結果
     [SerializeField] private Text gameOverText;
     [SerializeField] private Text gameClearText;
@@ -92,7 +94,12 @@ public class UIController : MonoBehaviour
 
     void Update()
     {
-        if (SceneManager.GetActiveScene().name == "Floor_1") EnemyAlart();
+        if (SceneManager.GetActiveScene().name == "Floor_1")
+        {
+            EnemyAlart();
+            hpText.text = $"HP: {PlayerScript.hp}";
+        }
+        
     }
 
     public void GameOver()
@@ -112,16 +119,16 @@ public class UIController : MonoBehaviour
 
     public void touchedRetryButton()
     {
+        gameManager.Initialize();
         SceneManager.LoadScene("Floor_1");
         Time.timeScale = 1;
-        gameManager.Initialize();
     }
 
     public void touchedResetButton()
     {
+        gameManager.CompletelyInitialize();
         SceneManager.LoadScene("Floor_1");
         Time.timeScale = 1;
-        gameManager.CompletelyInitialize();
     }
 
     public void EnemyAlart()
@@ -245,6 +252,8 @@ public class UIController : MonoBehaviour
         itemButton.gameObject.SetActive(isActive);
         if (coinText != null)
             coinText.gameObject.SetActive(isActive);
+        if (hpText != null)
+            hpText.gameObject.SetActive(isActive);
     }
 
     public void touchedGetButton()
@@ -532,6 +541,7 @@ public class UIController : MonoBehaviour
         passcodeText.text = "";
         SetActive_PasscodeUI(false);
         isShowingView = false;
+        SetActive_AllMainUI(true);
     }
 
     void SetActive_PasscodeUI(bool isActive)
