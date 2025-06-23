@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody rb;
     private Animator animator;
+    string currentAnimation = "";
     // Start is called before the first frame update
     void Start()
     {
@@ -21,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         SetSpeed();
+        SetAnimation();
 
         float horizontal = Input.GetAxisRaw("Horizontal"); // A/D or ←/→
         float vertical = Input.GetAxisRaw("Vertical");     // W/S or ↑/↓
@@ -50,27 +52,11 @@ public class PlayerMovement : MonoBehaviour
             Vector3 velocity = moveDir * currentSpeed;
 
             rb.MovePosition(rb.position + velocity * Time.fixedDeltaTime);
-            //rb.velocity = velocity;
 
             // プレイヤーの向きを移動方向に合わせる（オプション）
             Quaternion targetRotation = Quaternion.LookRotation(moveDir);
             rb.rotation = Quaternion.Slerp(rb.rotation, targetRotation, 1f * Time.fixedDeltaTime);
-
-
         }
-        else
-        {
-            //rb.velocity = Vector3.zero;
-        }
-
-        
-        /*
-        animator.SetFloat("Speed", rb.velocity.magnitude);
-
-        float rawSpeed = rb.velocity.magnitude;
-
-        Debug.Log($"[AnimDebug] Velocity: {rb.velocity}, Magnitude: {rawSpeed}, AnimatorSpeed: {animator.GetFloat("Speed")}");
-        */
     }
 
     void SetSpeed()
@@ -85,5 +71,33 @@ public class PlayerMovement : MonoBehaviour
             walkSpeed = 3f;
             runSpeed = 5f;
         }
+    }
+
+    void SetAnimation()
+    {
+        bool isMoving = GetMoveKey();
+        bool isShiftHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+
+        string animationName;
+        if (!isMoving) animationName = "Idle";
+        else if (!isShiftHeld) animationName = "Walk_N";
+        else animationName = "Run_N";
+
+        if (animationName != currentAnimation)
+        {
+            Debug.Log($"animationName: {animationName}");
+            animator.Play(animationName);
+            currentAnimation = animationName;
+        }
+    }
+
+    bool GetMoveKey()
+    {
+        KeyCode[] moveKeys = { KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D, KeyCode.UpArrow, KeyCode.LeftArrow, KeyCode.DownArrow, KeyCode.RightArrow };
+        foreach (var key in moveKeys)
+        {
+            if (Input.GetKey(key)) return true;
+        }
+        return false;
     }
 }

@@ -55,7 +55,6 @@ public class PlayerScript : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         hp--;
         damaged = false;
-        Debug.Log("HP: " + hp);
         if (hp <= 0)
         {
             gameManager.GameOver();
