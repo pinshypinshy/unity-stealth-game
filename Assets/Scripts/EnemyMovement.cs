@@ -11,9 +11,10 @@ public class EnemyMovement : MonoBehaviour
     private int currentPatrolIndex = 0;
     private bool isChasing = false;
     private float detectionRadius = 16f;
-    private float fieldOfViewAngle = 120f;
+    private float fieldOfViewAngle = 140f;
     private Quaternion defaultRotation;
     private bool isDefaultRotation = false;
+    bool checkedInSight = false;
     UIController UI;
 
 
@@ -44,7 +45,10 @@ public class EnemyMovement : MonoBehaviour
             }
             else
             {
-                if (isChasing && PlayerScript.isInBox && distanceToPlayer >= 1.5f) StartCoroutine(StopChasingAfterDelay(4f));
+                if (isChasing && PlayerScript.isInBox && !checkedInSight)
+                {
+                    StartCoroutine(CheckInSight());
+                }
             }
 
             //目的地に到達した時
@@ -78,16 +82,26 @@ public class EnemyMovement : MonoBehaviour
         agent.SetDestination(player.position);
     }
 
+    IEnumerator CheckInSight()
+    {
+        checkedInSight = true;
+        yield return new WaitForSeconds(0.1f);
+        if (!IsPlayerInSight())
+        {
+            isChasing = false;
+            StartCoroutine(StopChasingAfterDelay(4f));
+        }
+        checkedInSight = false;
+    }
+
     IEnumerator StopChasingAfterDelay(float delay)
     {
-        isChasing = false;
         yield return new WaitForSeconds(delay);
         StopChasing();
     }
 
     void StopChasing()
     {
-        Debug.Log("StopChasing");
         isChasing = false;
         UI.isChasing = false;
 
@@ -154,7 +168,6 @@ public class EnemyMovement : MonoBehaviour
                 }
             }
         }
-
         return false;
     }
 

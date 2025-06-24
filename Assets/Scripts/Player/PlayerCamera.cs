@@ -8,10 +8,16 @@ public class PlayerCamera : MonoBehaviour
     float mouseSensitivity = 600f; //WebGLでBuild時100f
 
     private float xRotation = 0f;
+    private Vector3 defaultLocalPosition;
+    private Vector3 zoomedOutLocalPosition;
 
     void Start()
     {
         //Cursor.lockState = CursorLockMode.Locked; // マウスカーソルを画面中央に固定＆非表示
+
+        // 初期のカメラ位置を記憶（ローカル座標）
+        defaultLocalPosition = mainCamera.transform.localPosition;
+        zoomedOutLocalPosition = defaultLocalPosition + new Vector3(0f, 0f, -1f); // Z方向に後退
     }
 
     void Update()
@@ -29,5 +35,15 @@ public class PlayerCamera : MonoBehaviour
 
         // プレイヤーの体を左右に回転
         transform.Rotate(Vector3.up * mouseX);
+    }
+
+    public void ZoomIn()
+    {
+        mainCamera.transform.localPosition = defaultLocalPosition;
+    }
+
+    public void ZoomOut()
+    {
+        mainCamera.transform.localPosition = zoomedOutLocalPosition;
     }
 }

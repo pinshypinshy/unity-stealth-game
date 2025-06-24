@@ -106,11 +106,13 @@ public class PlayerMovement : MonoBehaviour
     public void HideInBox(GameObject boxObj)
     {
         lastPos = this.transform.position;
+        this.gameObject.GetComponent<PlayerCamera>().ZoomOut();
         this.transform.position = boxObj.transform.position;
     }
 
     public void LeaveBox()
     {
+        this.gameObject.GetComponent<PlayerCamera>().ZoomIn();
         this.transform.position = lastPos;
     }
 }
