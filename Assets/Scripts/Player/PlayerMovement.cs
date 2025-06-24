@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody rb;
     private Animator animator;
     string currentAnimation = "";
+    Vector3 lastPos;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,6 +22,8 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if (PlayerScript.isInBox) return;
+
         SetSpeed();
         SetAnimation();
 
@@ -85,7 +88,6 @@ public class PlayerMovement : MonoBehaviour
 
         if (animationName != currentAnimation)
         {
-            Debug.Log($"animationName: {animationName}");
             animator.Play(animationName);
             currentAnimation = animationName;
         }
@@ -99,5 +101,16 @@ public class PlayerMovement : MonoBehaviour
             if (Input.GetKey(key)) return true;
         }
         return false;
+    }
+
+    public void HideInBox(GameObject boxObj)
+    {
+        lastPos = this.transform.position;
+        this.transform.position = boxObj.transform.position;
+    }
+
+    public void LeaveBox()
+    {
+        this.transform.position = lastPos;
     }
 }

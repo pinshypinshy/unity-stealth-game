@@ -20,7 +20,7 @@ public class UIController : MonoBehaviour
     [SerializeField] private Image alartImageUpper;
     [SerializeField] private Image alartImageDowner;
     float alartSpeed = 0.6f;
-    public bool speedUp;
+    public bool alartSpeedUp;
     float maxAlpha = 50 / 255f;
     public bool isChasing;
     bool wasChasing = false;
@@ -33,9 +33,10 @@ public class UIController : MonoBehaviour
     [SerializeField] private Image itemView;
     [SerializeField] private Text itemButtonText;
     [SerializeField] private Text itemListText;
-    //ゲットボタン
-    public Button getButton;
+    //ボタンとの接続オブジェクト
     private GameObject currentTarget;
+    //アイテムゲット処理
+    public Button getButton;
     //預ける処理
     [SerializeField] private ScrollRect ownedView;
     [SerializeField] private RectTransform ownedContent;
@@ -77,11 +78,19 @@ public class UIController : MonoBehaviour
     int currentDigit = 0;
     int currentCode = 0;
     [SerializeField] private GameObject secretWall;
+    //箱に隠れる処理
+    [SerializeField] private Button toggleBoxHideButton;
+    [SerializeField] private Text toggleBoxHideButtonText;
+    //スクリプト参照
     private GameManager gameManager;
+    private PlayerScript playerScript;
+    private PlayerMovement playerMovement;
 
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        playerScript = GameObject.Find("Player").GetComponent<PlayerScript>();
+        playerMovement = GameObject.Find("Player").GetComponent<PlayerMovement>();
         if (SceneManager.GetActiveScene().name != "Floor_1")
         {
             Debug.Log("このシーンでは敵アラートは表示しません");
@@ -99,7 +108,7 @@ public class UIController : MonoBehaviour
             EnemyAlart();
             hpText.text = $"HP: {PlayerScript.hp}";
         }
-        
+
     }
 
     public void GameOver()
@@ -133,7 +142,7 @@ public class UIController : MonoBehaviour
 
     public void EnemyAlart()
     {
-        if (speedUp) alartSpeed = 0.9f;
+        if (alartSpeedUp) alartSpeed = 0.9f;
         else alartSpeed = 0.6f;
 
         if (isChasing)
@@ -221,6 +230,11 @@ public class UIController : MonoBehaviour
             HideAllActionButton();
             passcodeButton.gameObject.SetActive(true);
         }
+        if (buttonType == ButtonType.toggleBoxHideButton)
+        {
+            HideAllActionButton();
+            toggleBoxHideButton.gameObject.SetActive(true);
+        }
         currentTarget = target;
     }
 
@@ -245,6 +259,8 @@ public class UIController : MonoBehaviour
             buyButton.gameObject.SetActive(false);
         if (passcodeButton != null)
             passcodeButton.gameObject.SetActive(false);
+        if (toggleBoxHideButton != null)
+            toggleBoxHideButton.gameObject.SetActive(false);
     }
 
     void SetActive_AllMainUI(bool isActive)
@@ -577,6 +593,24 @@ public class UIController : MonoBehaviour
                 currentCode = 0;
                 ErrorMessageText.text = "パスコードが違います";
             }
+        }
+    }
+
+    public void touchedToggleBoxHideButton()
+    {
+        if (!PlayerScript.isInBox)
+        {
+            PlayerScript.isInBox = true;
+            playerScript.SetActive_DefaultSkin(false);
+            playerMovement.HideInBox(currentTarget);
+            toggleBoxHideButtonText.text = "出る";
+        }
+        else
+        {
+            PlayerScript.isInBox = false;
+            playerScript.SetActive_DefaultSkin(true);
+            playerMovement.LeaveBox();
+            toggleBoxHideButtonText.text = "隠れる";
         }
     }
 }

@@ -6,6 +6,7 @@ public class ButtonDisplay : MonoBehaviour
 {
     [SerializeField] private GameObject target;
     [SerializeField] private ButtonType buttonType;
+    [SerializeField] private float displayDistance = 4.0f;
     private Transform player;
     private Camera mainCamera;
     UIController UI;
@@ -26,9 +27,9 @@ public class ButtonDisplay : MonoBehaviour
                          viewportPoint.x > 0 && viewportPoint.x < 1 &&
                          viewportPoint.y > 0 && viewportPoint.y < 1;
         // 条件を満たしていればボタンを表示
-        if (isVisible && distance <= 4.0f)
+        if (distance <= displayDistance)
         {
-            UI.ShowAnyButton(target, buttonType);
+            if (isVisible) UI.ShowAnyButton(target, buttonType);
         }
         else
         {

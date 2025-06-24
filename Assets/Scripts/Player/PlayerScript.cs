@@ -12,6 +12,7 @@ public class PlayerScript : MonoBehaviour
     public static Dictionary<string, int> ownedItems = new Dictionary<string, int>();
     public static Dictionary<string, int> defaultOwnedItems = new Dictionary<string, int>();
     public static Dictionary<string, int> depositedItems = new Dictionary<string, int>();
+    [SerializeField] GameObject defaultSkin;
     GameManager gameManager;
     // Start is called before the first frame update
     void Start()
@@ -32,7 +33,7 @@ public class PlayerScript : MonoBehaviour
         if (PlayerPrefs.GetInt("passcode", 0) != 0)
         {
             ownedItems["暗証番号"] = PlayerPrefs.GetInt("passcode", 0);
-            Debug.Log("暗証番号"+ownedItems["暗証番号"]);
+            Debug.Log("暗証番号" + ownedItems["暗証番号"]);
         }
         coins = PlayerPrefs.GetInt("coins", 0);
     }
@@ -43,7 +44,7 @@ public class PlayerScript : MonoBehaviour
 
     }
 
-    void EnemyDamage()
+    public void EnemyDamage()
     {
         if (damaged) return;
         StartCoroutine(MinusHp());
@@ -59,5 +60,10 @@ public class PlayerScript : MonoBehaviour
         {
             gameManager.GameOver();
         }
+    }
+
+    public void SetActive_DefaultSkin(bool isActive)
+    {
+        defaultSkin.SetActive(isActive);
     }
 }

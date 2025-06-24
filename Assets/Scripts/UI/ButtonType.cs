@@ -6,5 +6,6 @@ public enum ButtonType
 {
     getButton,
     brokerButton,
-    passcodeButton
+    passcodeButton,
+    toggleBoxHideButton
 }

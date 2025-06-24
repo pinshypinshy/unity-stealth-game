@@ -34,15 +34,20 @@ public class EnemyMovement : MonoBehaviour
 
         if (distanceToPlayer <= detectionRadius)
         {
-            if (IsPlayerInSight()) //追跡を開始
+            //警告レベル設定
+            if (distanceToPlayer <= detectionRadius * 0.4) UI.alartSpeedUp = true;
+            else UI.alartSpeedUp = false;
+
+            if (IsPlayerInSight())
             {
-                isChasing = true;
-                UI.isChasing = true;
-                isDefaultRotation = false;
-                agent.SetDestination(player.position);
-                if (distanceToPlayer <= detectionRadius * 0.4) UI.speedUp = true;
-                else UI.speedUp = false;
+                if (!isChasing && !PlayerScript.isInBox) StartChasing();
             }
+            else
+            {
+                if (isChasing && PlayerScript.isInBox && distanceToPlayer >= 1.5f) StartCoroutine(StopChasingAfterDelay(4f));
+            }
+
+            //目的地に到達した時
             if (!agent.pathPending && agent.remainingDistance < 0.5f)
             {
                 if (isChasing) agent.SetDestination(player.position);
@@ -51,31 +56,53 @@ public class EnemyMovement : MonoBehaviour
         }
         else
         {
-            if (isChasing) //追跡を終了
+            if (isChasing)
             {
-                //Debug.Log(gameObject.name + ": " + distanceToPlayer.ToString("C2") + ">" + detectionRadius.ToString("C2"));
-                isChasing = false;
-                UI.isChasing = false;
-
-                if (patrolPoints.Length >= 2)
-                {
-                    GoToNextPatrolPoint();
-                }
-                else if (patrolPoints.Length == 1)
-                {
-                    agent.SetDestination(patrolPoints[currentPatrolIndex].position);
-                }
-                else if (patrolPoints.Length == 0)
-                {
-                    agent.ResetPath();
-                }
+                StopChasing();
             }
-            if (!agent.pathPending && agent.remainingDistance < 0.3f) //巡回を継続
+
+            //目的地に到達した時
+            if (!agent.pathPending && agent.remainingDistance < 0.3f)
             {
                 GoToNextPatrolPoint();
             }
         }
         
+    }
+
+    public void StartChasing()
+    {
+        isChasing = true;
+        UI.isChasing = true;
+        isDefaultRotation = false;
+        agent.SetDestination(player.position);
+    }
+
+    IEnumerator StopChasingAfterDelay(float delay)
+    {
+        isChasing = false;
+        yield return new WaitForSeconds(delay);
+        StopChasing();
+    }
+
+    void StopChasing()
+    {
+        Debug.Log("StopChasing");
+        isChasing = false;
+        UI.isChasing = false;
+
+        if (patrolPoints.Length >= 2)
+        {
+            GoToNextPatrolPoint();
+        }
+        else if (patrolPoints.Length == 1)
+        {
+            agent.SetDestination(patrolPoints[currentPatrolIndex].position);
+        }
+        else if (patrolPoints.Length == 0)
+        {
+            agent.ResetPath();
+        }
     }
 
     void GoToNextPatrolPoint()
@@ -117,14 +144,27 @@ public class EnemyMovement : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(transform.position + Vector3.up + transform.forward * 0.5f, directionToPlayer.normalized, out hit, detectionRadius))
             {
-                if (hit.collider.CompareTag("Player"))
+                if (!PlayerScript.isInBox)
                 {
-                    // Ray がプレイヤーに届いた＝視界に障害物がない
-                    return true;
+                    if (hit.collider.CompareTag("Player")) return true;
+                }
+                if (PlayerScript.isInBox)
+                {
+                    if (isHideObjTag(hit.collider.gameObject.tag)) return true;
                 }
             }
         }
 
+        return false;
+    }
+
+    bool isHideObjTag(string checkingTag)
+    {
+        string[] tags = { "Barrel", "Closet", "Box" };
+        foreach (var tag in tags)
+        {
+            if (checkingTag == tag) return true;
+        }
         return false;
     }
 

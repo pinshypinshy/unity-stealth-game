@@ -40,6 +40,7 @@ public class GameManager : MonoBehaviour
     {
         PlayerScript.hp = PlayerScript.defaultHp;
         PlayerScript.ownedItems = PlayerScript.defaultOwnedItems;
+        PlayerScript.isInBox = false;
     }
 
     public void CompletelyInitialize()
