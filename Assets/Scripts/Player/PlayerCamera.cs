@@ -22,6 +22,8 @@ public class PlayerCamera : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKey(KeyCode.LeftAlt)) return;
+        
         // マウスの移動量を取得
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;

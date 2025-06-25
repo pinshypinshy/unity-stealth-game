@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
     {
         foreach (var item in PlayerScript.ownedItems)
         {
-            if (item.Key == "暗証番号") continue;
+            if (item.Key == "Passcode") continue;
             string ownedKey = "ownedItems_" + item.Key;
             PlayerPrefs.DeleteKey(ownedKey);
         }

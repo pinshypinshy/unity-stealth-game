@@ -8,18 +8,20 @@ public class PlayerScript : MonoBehaviour
     public static int defaultHp = 3;
     public static int coins = 0;
     public static bool isInBox = false;
+    public static ItemList usingTool = ItemList.None;
     bool damaged = false;
     public static Dictionary<string, int> ownedItems = new Dictionary<string, int>();
     public static Dictionary<string, int> defaultOwnedItems = new Dictionary<string, int>();
     public static Dictionary<string, int> depositedItems = new Dictionary<string, int>();
     [SerializeField] GameObject defaultSkin;
+    [SerializeField] GameObject helmetObj;
     GameManager gameManager;
     // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
 
-        string[] itemNames = { "GreenCrystal", "BlueCrystal" };
+        string[] itemNames = { "GreenCrystal", "BlueCrystal", "RedCrystal", "Helmet" };
         foreach (string itemName in itemNames)
         {
             int ownedCount = PlayerPrefs.GetInt($"ownedItems_{itemName}", 0);
@@ -30,18 +32,24 @@ public class PlayerScript : MonoBehaviour
                 depositedItems[itemName] = depositedCount;
         }
 
-        if (PlayerPrefs.GetInt("passcode", 0) != 0)
+        if (PlayerPrefs.GetInt("Passcode", 0) != 0)
         {
-            ownedItems["暗証番号"] = PlayerPrefs.GetInt("passcode", 0);
-            Debug.Log("暗証番号" + ownedItems["暗証番号"]);
+            ownedItems["Passcode"] = PlayerPrefs.GetInt("Passcode", 0);
+            Debug.Log("Passcode" + ownedItems["Passcode"]);
         }
         coins = PlayerPrefs.GetInt("coins", 0);
     }
 
-    // Update is called once per frame
     void Update()
     {
-
+        if (usingTool == ItemList.Helmet)
+        {
+            helmetObj.SetActive(true);
+        }
+        else
+        {
+            helmetObj.SetActive(false);
+        }
     }
 
     public void EnemyDamage()

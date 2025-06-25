@@ -7,6 +7,7 @@ using static ItemUtil;
 
 public class UIController : MonoBehaviour
 {
+    [SerializeField] private GameObject mainUI;
     //HP
     [SerializeField] private Text hpText;
     //ゲーム結果
@@ -28,53 +29,57 @@ public class UIController : MonoBehaviour
     float fadeOutSpeed = 2f;
     float currentAlpha = 0f;
     //アイテムボタン
+    [SerializeField] private GameObject itemUI;
     bool isVisibleItemView;
     [SerializeField] private Button itemButton;
-    [SerializeField] private Image itemView;
     [SerializeField] private Text itemButtonText;
-    [SerializeField] private Text itemListText;
+    [SerializeField] private RectTransform itemContent;
+    private GameObject selectedCell;
+    private ItemList selectedItem_item = ItemList.None;
+    [SerializeField] private Button selectButton;
+    [SerializeField] private Text selectButtonText;
+    //装備の使用の処理
+    [SerializeField] private GameObject toolUI;
+    [SerializeField] private Text activateButtonText;
+    //結晶選択の処理
+    [SerializeField] private GameObject crystalSelectUI;
+    [SerializeField] private RectTransform crystalContent;
+    public ItemList selectedCrystal_crystal = ItemList.None;
+    //記憶表示の処理
+    [SerializeField] private GameObject memoryUI;
+    [SerializeField] private Text memoryText;
     //ボタンとの接続オブジェクト
     private GameObject currentTarget;
+    //スクロールビューのセル
+    [SerializeField] private GameObject itemCellPrefab;
+    [SerializeField] private GameObject itemCategoryCellPrefab;
     //アイテムゲット処理
     public Button getButton;
     //預ける処理
-    [SerializeField] private ScrollRect ownedView;
+    [SerializeField] private GameObject depositUI;
     [SerializeField] private RectTransform ownedContent;
-    [SerializeField] private ScrollRect depositedView;
     [SerializeField] private RectTransform depositedContent;
-    [SerializeField] private GameObject itemCellPrefab;
-    [SerializeField] private GameObject depositedTitle;
-    [SerializeField] private GameObject ownedTitle;
-    [SerializeField] private GameObject closeDepositButton;
     [SerializeField] private Button depositButton;
     bool isShowingView = false;
     //売る処理
-    [SerializeField] private ScrollRect sellView;
+    [SerializeField] private GameObject sellUI;
     [SerializeField] private RectTransform sellContent;
-    [SerializeField] private GameObject sellTitle;
-    [SerializeField] private GameObject sellConfirmButton;
-    [SerializeField] private GameObject cancelSellButton;
     [SerializeField] private Button sellButton;
     public Text priceDescriptionText;
-    public string selectedCrystal = "";
+    public ItemList selectedCrystal_sell = ItemList.None;
     //買う処理
-    [SerializeField] private ScrollRect buyView;
+    [SerializeField] private GameObject buyUI;
     [SerializeField] private RectTransform buyContent;
-    [SerializeField] private GameObject buyTitle;
-    [SerializeField] private GameObject buyConfirmButton;
-    [SerializeField] private GameObject cancelBuyButton;
     [SerializeField] private Button buyButton;
-    [SerializeField] private Text itemDescriptionText;
-    public string selectedItem = "";
+    public Text itemDescriptionText;
+    public ItemList selectedItem_buy = ItemList.None;
     //コイン
     [SerializeField] private Text coinText;
     //パスコード
+    [SerializeField] private GameObject passcodeUI;
     [SerializeField] private Button passcodeButton;
     [SerializeField] private Text passcodeText;
-    [SerializeField] private Image passcodeTextBackground;
-    [SerializeField] private GameObject keybord;
     [SerializeField] private Text ErrorMessageText;
-    [SerializeField] private GameObject closePasscodeButton;
     int currentDigit = 0;
     int currentCode = 0;
     [SerializeField] private GameObject secretWall;
@@ -111,6 +116,7 @@ public class UIController : MonoBehaviour
 
     }
 
+    //ゲーム結果処理
     public void GameOver()
     {
         gameOverText.gameObject.SetActive(true);
@@ -140,6 +146,7 @@ public class UIController : MonoBehaviour
         Time.timeScale = 1;
     }
 
+    //敵アラート処理
     public void EnemyAlart()
     {
         if (alartSpeedUp) alartSpeed = 0.9f;
@@ -169,6 +176,7 @@ public class UIController : MonoBehaviour
         alartImageDowner.color = c;
     }
 
+    //アイテムボタン処理
     public void touchedItemsButton()
     {
         if (!isVisibleItemView)
@@ -177,17 +185,19 @@ public class UIController : MonoBehaviour
             isShowingView = true;
             isVisibleItemView = true;
             itemButtonText.text = "閉じる";
-            itemView.gameObject.SetActive(true);
-            itemListText.gameObject.SetActive(true);
-            itemListText.text = SearchOwnedItems();
+            itemUI.SetActive(true);
+            toolUI.SetActive(false);
+            RefreshAllCell_item();
         }
         else
         {
             isShowingView = false;
             isVisibleItemView = false;
             itemButtonText.text = "アイテム";
-            itemView.gameObject.SetActive(false);
-            itemListText.gameObject.SetActive(false);
+            itemUI.SetActive(false);
+            if (PlayerScript.usingTool != ItemList.None) toolUI.SetActive(true);
+            selectButton.gameObject.SetActive(false);
+            selectedItem_item = ItemList.None;
         }
     }
 
@@ -206,6 +216,230 @@ public class UIController : MonoBehaviour
         return newText;
     }
 
+    void RefreshAllCell_item()
+    {
+        ClearContent(itemContent);
+
+        var crystals = new Dictionary<string, int>();
+        var tools = new Dictionary<string, int>();
+        var memories = new Dictionary<string, int>();
+        foreach (var ownedItem in PlayerScript.ownedItems)
+        {
+            ItemList item = StringToItemList(ownedItem.Key);
+            if (GetItemCategory(item) == ItemCategory.crystal)
+            {
+                crystals[ownedItem.Key] = ownedItem.Value;
+            }
+            if (GetItemCategory(item) == ItemCategory.tool)
+            {
+                tools[ownedItem.Key] = ownedItem.Value;
+            }
+            if (GetItemCategory(item) == ItemCategory.memory)
+            {
+                memories[ownedItem.Key] = ownedItem.Value;
+            }
+        }
+
+        var categories = new List<(string title, Dictionary<string, int> items)>
+        {
+            ("結晶", crystals), ("装備", tools), ("記憶", memories)
+        };
+        foreach (var (title, items) in categories)
+        {
+            if (items.Count == 0) continue;
+            CreateCell_category(title, itemContent);
+            foreach (var item in items)
+            {
+                CreateCell_item(item.Key, item.Value, itemContent);
+            }
+        }
+    }
+
+    void CreateCell_category(string name, RectTransform parent)
+    {
+        GameObject cellObj = Instantiate(itemCategoryCellPrefab, parent);
+        ItemCategoryCell cell = cellObj.GetComponent<ItemCategoryCell>();
+        cell.Initialize(name, this);
+    }
+
+    void CreateCell_item(string name, int count, RectTransform parent)
+    {
+        GameObject cellObj = Instantiate(itemCellPrefab, parent);
+        ItemCell cell = cellObj.GetComponent<ItemCell>();
+        cell.cellType = CellType.item;
+        cell.Initialize_item(StringToItemList(name), count, this);
+    }
+
+    public void touchedCell_item(ItemList item, GameObject currentCell)
+    {
+        Color normalColor = new Color32(142, 142, 142, 255);
+        Color selectedColor = new Color32(156, 156, 156, 255);
+        Button btn;
+        ColorBlock cb;
+
+        if (selectedCell != null && currentCell != selectedCell)
+        {
+            btn = selectedCell.GetComponent<Button>();
+            cb = btn.colors;
+            cb.normalColor = normalColor; //ここで編集
+            btn.colors = cb;
+        }
+
+        selectedCell = currentCell;
+
+        btn = selectedCell.GetComponent<Button>();
+        cb = btn.colors;
+        cb.normalColor = selectedColor; //ここで編集
+        btn.colors = cb;
+
+        selectedItem_item = item;;
+        if (GetItemCategory(item) == ItemCategory.tool)
+            selectButtonText.text = "使用";
+        if (GetItemCategory(item) == ItemCategory.memory)
+            selectButtonText.text = "確認";
+        selectButton.gameObject.SetActive(true);
+    }
+
+    public void touchedSelectButton()
+    {
+        if (GetItemCategory(selectedItem_item) == ItemCategory.tool)
+        {
+            PlayerScript.usingTool = selectedItem_item;
+            UseTool();
+            touchedItemsButton();
+        }
+        if (GetItemCategory(selectedItem_item) == ItemCategory.memory)
+        {
+            CheckMemory();
+        }
+    }
+
+    void UseTool()
+    {
+        toolUI.SetActive(true);
+
+        if (PlayerScript.usingTool == ItemList.Helmet)
+        {
+            if (HelmetStatus.chargeLevel < 100f)
+            {
+                activateButtonText.text = "結晶を補充する";
+            }
+            else activateButtonText.text = "記憶を再生する";
+        }
+    }
+
+    public void ActivateTool()
+    {
+        if (PlayerScript.usingTool == ItemList.Helmet)
+        {
+            if (HelmetStatus.sleepingMemories.Count == 0)
+            {
+                Debug.Log("エラー：再生できる記憶がありません");
+                return;
+            }
+            if (HelmetStatus.chargeLevel < 100)
+            {
+                SelectCrystal();
+            }
+            else
+            {
+                ItemList obtainedMemory = HelmetStatus.GetMemory();
+                if (obtainedMemory == ItemList.Passcode)
+                {
+                    int code = Random.Range(1000, 10000);
+                    PlayerScript.ownedItems["Passcode"] = code;
+                    PlayerPrefs.SetInt("Passcode", code);
+
+                    memoryUI.SetActive(true);
+                    mainUI.SetActive(false);
+                    memoryText.text = $"{GetDisplayName(ItemList.Passcode)}：{PlayerScript.ownedItems[ItemList.Passcode.ToString()]}";
+                }
+            }
+            if (HelmetStatus.chargeLevel < 100f) activateButtonText.text = "結晶を補充する";
+            else activateButtonText.text = "記憶を再生する";
+            
+            Debug.Log($"chargeLevel:{HelmetStatus.chargeLevel}");
+        }
+    }
+
+    void SelectCrystal()
+    {
+        mainUI.SetActive(false);
+        crystalSelectUI.SetActive(true);
+        RefreshAllCell_crystal();
+    }
+
+    void RefreshAllCell_crystal()
+    {
+        ClearContent(crystalContent);
+
+        foreach (var item_str in PlayerScript.ownedItems)
+        {
+            ItemList item = StringToItemList(item_str.Key);
+            if (GetItemCategory(item) != ItemCategory.crystal) continue;
+            CreateCell_crystal(item_str.Key, item_str.Value, crystalContent);
+        }
+    }
+
+    void CreateCell_crystal(string name, int count, RectTransform parent)
+    {
+        GameObject cellObj = Instantiate(itemCellPrefab, parent);
+        ItemCell cell = cellObj.GetComponent<ItemCell>();
+        cell.cellType = CellType.crystal;
+        cell.Initialize_crystal(name, count, this);
+    }
+
+    public void touchedCrystalConfirmButton()
+    {
+        if (selectedCrystal_crystal == ItemList.None)
+            return;
+        PlayerScript.ownedItems[selectedCrystal_crystal.ToString()] -= 1;
+
+        if (PlayerScript.ownedItems[selectedCrystal_crystal.ToString()] <= 0)
+        {
+            PlayerScript.ownedItems.Remove(selectedCrystal_crystal.ToString());
+        }
+
+        string ownedKey = "ownedItems_" + selectedCrystal_crystal.ToString();
+        if (PlayerScript.ownedItems.ContainsKey(selectedCrystal_crystal.ToString()))
+            PlayerPrefs.SetInt(ownedKey, PlayerScript.ownedItems[selectedCrystal_crystal.ToString()]);
+        else
+            PlayerPrefs.DeleteKey(ownedKey);
+
+        HelmetStatus.ChargeCrystal(selectedCrystal_crystal);
+        CloseCrystalView();
+        Debug.Log($"chargeLevel:{HelmetStatus.chargeLevel}");
+    }
+
+    public void CloseCrystalView()
+    {
+        selectedCrystal_crystal = ItemList.None;
+        mainUI.SetActive(true);
+        crystalSelectUI.SetActive(false);
+        UseTool();
+    }
+
+    public void BackToInventory()
+    {
+        toolUI.SetActive(false);
+        PlayerScript.usingTool = ItemList.None;
+    }
+
+    void CheckMemory()
+    {
+        memoryUI.SetActive(true);
+        mainUI.SetActive(false);
+        memoryText.text = $"{GetDisplayName(selectedItem_item)}：{PlayerScript.ownedItems[selectedItem_item.ToString()]}";
+    }
+
+    public void CloseMemoryView()
+    {
+        memoryUI.SetActive(false);
+        mainUI.SetActive(true);
+        memoryText.text = "";
+    }
+
+    //ActionButtonの処理
     public void ShowAnyButton(GameObject target, ButtonType buttonType)
     {
         if (currentTarget != null && currentTarget != target)
@@ -263,13 +497,13 @@ public class UIController : MonoBehaviour
             toggleBoxHideButton.gameObject.SetActive(false);
     }
 
-    void SetActive_AllMainUI(bool isActive)
+    //スクロールビュー用の関数
+    void ClearContent(RectTransform content)
     {
-        itemButton.gameObject.SetActive(isActive);
-        if (coinText != null)
-            coinText.gameObject.SetActive(isActive);
-        if (hpText != null)
-            hpText.gameObject.SetActive(isActive);
+        foreach (Transform child in content)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     public void touchedGetButton()
@@ -298,150 +532,23 @@ public class UIController : MonoBehaviour
         PlayerPrefs.SetInt("ownedItems_" + itemName, PlayerScript.ownedItems[itemName]);
     }
 
+    //預ける処理
     public void touchedDepositButton()
     {
-        SetActive_AllMainUI(false);
+        mainUI.SetActive(false);
         HideAllActionButton();
         isShowingView = true;
-        SetActive_DepositUI(true);
+        depositUI.SetActive(true);
         RefreshAllCell_deposit();
     }
 
     public void CloseDepositView()
     {
-        SetActive_AllMainUI(true);
+        mainUI.SetActive(true);
         isShowingView = false;
-        SetActive_DepositUI(false);
+        depositUI.SetActive(false);
         ClearContent(ownedContent);
         ClearContent(depositedContent);
-    }
-
-    void SetActive_DepositUI(bool isActive)
-    {
-        ownedView.gameObject.SetActive(isActive);
-        depositedView.gameObject.SetActive(isActive);
-        ownedTitle.SetActive(isActive);
-        depositedTitle.SetActive(isActive);
-        closeDepositButton.SetActive(isActive);
-    }
-
-    public void touchedSellButton()
-    {
-        SetActive_AllMainUI(false);
-        HideAllActionButton();
-        coinText.gameObject.SetActive(true);
-        isShowingView = true;
-        SetActive_SellUI(true);
-        RefreshAllCell_sell();
-    }
-
-    public void CloseSellView()
-    {
-        SetActive_AllMainUI(true);
-        isShowingView = false;
-        SetActive_SellUI(false);
-        ClearContent(sellContent);
-        selectedCrystal = "";
-    }
-
-    public void touchedSellConfirmButton()
-    {
-        if (selectedCrystal == "")
-            return;
-        PlayerScript.ownedItems[selectedCrystal] -= 1;
-
-        ItemList itemList = StringToItemList(selectedCrystal);
-        PlayerScript.coins += GetItemPrice(itemList);
-        PlayerPrefs.SetInt("coins", PlayerScript.coins);
-        coinText.text = "コイン: " + PlayerScript.coins;
-
-        if (PlayerScript.ownedItems[selectedCrystal] <= 0)
-        {
-            PlayerScript.ownedItems.Remove(selectedCrystal);
-        }
-
-        RefreshAllCell_sell();
-
-        string ownedKey = "ownedItems_" + selectedCrystal;
-        if (PlayerScript.ownedItems.ContainsKey(selectedCrystal))
-            PlayerPrefs.SetInt(ownedKey, PlayerScript.ownedItems[selectedCrystal]);
-        else
-            PlayerPrefs.DeleteKey(ownedKey);
-        selectedCrystal = "";
-    }
-
-    void SetActive_SellUI(bool isActive)
-    {
-        sellView.gameObject.SetActive(isActive);
-        sellTitle.SetActive(isActive);
-        sellConfirmButton.SetActive(isActive);
-        cancelSellButton.SetActive(isActive);
-        priceDescriptionText.gameObject.SetActive(isActive);
-    }
-
-    public void toucedBuyButton()
-    {
-        SetActive_AllMainUI(false);
-        HideAllActionButton();
-        coinText.gameObject.SetActive(true);
-        isShowingView = true;
-        SetActive_BuyUI(true);
-        RefreshAllCell_buy();
-    }
-
-    public void closeBuyView()
-    {
-        SetActive_AllMainUI(true);
-        isShowingView = false;
-        SetActive_BuyUI(false);
-        selectedItem = "";
-        itemDescriptionText.text = "";
-    }
-
-    public void toucedBuyConfirmButton()
-    {
-        if (selectedItem == "") return;
-
-        if (PlayerScript.coins < 500)
-        {
-            itemDescriptionText.text = "コインが足りません";
-            return;
-        }
-
-        if (selectedItem == "暗証番号")
-        {
-            int code = Random.Range(1000, 10000);
-            PlayerScript.ownedItems["暗証番号"] = code;
-            PlayerPrefs.SetInt("passcode", code);
-
-            PlayerScript.coins -= 500;
-            PlayerPrefs.SetInt("coins", PlayerScript.coins);
-            coinText.text = "コイン: " + PlayerScript.coins;
-        }
-        else
-        {
-            Debug.Log("設定されていないアイテム");
-        }
-
-        RefreshAllCell_buy();
-        itemDescriptionText.text = "暗証番号はアイテム一覧で確認できます";
-    }
-
-    void SetActive_BuyUI(bool isActive)
-    {
-        buyView.gameObject.SetActive(isActive);
-        buyTitle.SetActive(isActive);
-        buyConfirmButton.SetActive(isActive);
-        cancelBuyButton.SetActive(isActive);
-        itemDescriptionText.gameObject.SetActive(isActive);
-    }
-
-    void ClearContent(RectTransform content)
-    {
-        foreach (Transform child in content)
-        {
-            Destroy(child.gameObject);
-        }
     }
 
     void RefreshAllCell_deposit()
@@ -449,14 +556,16 @@ public class UIController : MonoBehaviour
         ClearContent(ownedContent);
         ClearContent(depositedContent);
 
-        foreach (var item in PlayerScript.ownedItems)
+        foreach (var item_str in PlayerScript.ownedItems)
         {
-            CreateCell_deposit(item.Key, item.Value, true, ownedContent);
+            ItemList item = StringToItemList(item_str.Key);
+            if (GetItemCategory(item) != ItemCategory.crystal) continue;
+            CreateCell_deposit(item_str.Key, item_str.Value, true, ownedContent);
         }
 
-        foreach (var item in PlayerScript.depositedItems)
+        foreach (var item_str in PlayerScript.depositedItems)
         {
-            CreateCell_deposit(item.Key, item.Value, false, depositedContent);
+            CreateCell_deposit(item_str.Key, item_str.Value, false, depositedContent);
         }
     }
 
@@ -501,15 +610,62 @@ public class UIController : MonoBehaviour
 
         RefreshAllCell_deposit();
     }
+    
+    //売る処理
+    public void touchedSellButton()
+    {
+        mainUI.SetActive(false);
+        HideAllActionButton();
+        coinText.gameObject.SetActive(true);
+        isShowingView = true;
+        sellUI.SetActive(true);
+        RefreshAllCell_sell();
+    }
+
+    public void CloseSellView()
+    {
+        mainUI.SetActive(true);
+        isShowingView = false;
+        sellUI.SetActive(false);
+        ClearContent(sellContent);
+        selectedCrystal_sell = ItemList.None;
+    }
+
+    public void touchedSellConfirmButton()
+    {
+        if (selectedCrystal_sell == ItemList.None)
+            return;
+        PlayerScript.ownedItems[selectedCrystal_sell.ToString()] -= 1;
+
+        PlayerScript.coins += GetItemPrice(selectedCrystal_sell);
+        PlayerPrefs.SetInt("coins", PlayerScript.coins);
+        coinText.text = "コイン: " + PlayerScript.coins;
+
+        if (PlayerScript.ownedItems[selectedCrystal_sell.ToString()] <= 0)
+        {
+            PlayerScript.ownedItems.Remove(selectedCrystal_sell.ToString());
+        }
+
+        RefreshAllCell_sell();
+
+        string ownedKey = "ownedItems_" + selectedCrystal_sell.ToString();
+        if (PlayerScript.ownedItems.ContainsKey(selectedCrystal_sell.ToString()))
+            PlayerPrefs.SetInt(ownedKey, PlayerScript.ownedItems[selectedCrystal_sell.ToString()]);
+        else
+            PlayerPrefs.DeleteKey(ownedKey);
+        selectedCrystal_sell = ItemList.None;
+    }
 
     void RefreshAllCell_sell()
     {
         ClearContent(sellContent);
         priceDescriptionText.text = "";
 
-        foreach (var item in PlayerScript.ownedItems)
+        foreach (var item_str in PlayerScript.ownedItems)
         {
-            CreateCell_sell(item.Key, item.Value, sellContent);
+            ItemList item = StringToItemList(item_str.Key);
+            if (GetItemCategory(item) != ItemCategory.crystal) continue;
+            CreateCell_sell(item_str.Key, item_str.Value, sellContent);
         }
     }
 
@@ -521,14 +677,61 @@ public class UIController : MonoBehaviour
         cell.Initialize_sell(name, count, this);
     }
 
+    //買う処理
+    public void toucedBuyButton()
+    {
+        mainUI.SetActive(false);
+        HideAllActionButton();
+        coinText.gameObject.SetActive(true);
+        isShowingView = true;
+        buyUI.SetActive(true);
+        RefreshAllCell_buy();
+    }
+
+    public void closeBuyView()
+    {
+        mainUI.SetActive(true);
+        isShowingView = false;
+        buyUI.SetActive(false);
+        selectedItem_buy = ItemList.None;
+        itemDescriptionText.text = "";
+    }
+
+    public void toucedBuyConfirmButton()
+    {
+        if (selectedItem_buy == ItemList.None) return;
+
+        if (PlayerScript.coins < GetItemPrice(selectedItem_buy))
+        {
+            itemDescriptionText.text = "コインが足りません";
+            return;
+        }
+
+        if (selectedItem_buy == ItemList.Helmet)
+        {
+            PlayerScript.ownedItems[selectedItem_buy.ToString()] = 1;
+            PlayerPrefs.SetInt("ownedItems_Helmet", 1);
+
+            PlayerScript.coins -= GetItemPrice(selectedItem_buy);
+            PlayerPrefs.SetInt("coins", PlayerScript.coins);
+            coinText.text = "コイン: " + PlayerScript.coins;
+        }
+        else
+        {
+            Debug.Log("設定されていないアイテム");
+        }
+        RefreshAllCell_buy();
+    }
+
     void RefreshAllCell_buy()
     {
         ClearContent(buyContent);
         itemDescriptionText.text = "";
 
-        if (PlayerPrefs.GetInt("passcode", 0) == 0)
+        
+        if (PlayerPrefs.GetInt("ownedItems_Helmet", 0) == 0)
         {
-            CreateCell_buy("暗証番号", 500, buyContent);
+            CreateCell_buy("Helmet", 400, buyContent);
         }
     }
 
@@ -540,12 +743,13 @@ public class UIController : MonoBehaviour
         cell.Initialize_buy(name, coin, this);
     }
 
+    //パスコード処理
     public void touchedPasscodeButton()
     {
-        SetActive_AllMainUI(false);
+        mainUI.SetActive(false);
         isShowingView = true;
         HideAllActionButton();
-        SetActive_PasscodeUI(true);
+        passcodeUI.SetActive(true);
         ErrorMessageText.text = "";
     }
 
@@ -555,18 +759,9 @@ public class UIController : MonoBehaviour
         currentCode = 0;
         ErrorMessageText.text = "";
         passcodeText.text = "";
-        SetActive_PasscodeUI(false);
+        passcodeUI.SetActive(false);
         isShowingView = false;
-        SetActive_AllMainUI(true);
-    }
-
-    void SetActive_PasscodeUI(bool isActive)
-    {
-        passcodeText.gameObject.SetActive(isActive);
-        passcodeTextBackground.gameObject.SetActive(isActive);
-        keybord.SetActive(isActive);
-        ErrorMessageText.gameObject.SetActive(isActive);
-        closePasscodeButton.SetActive(isActive);
+        mainUI.SetActive(true);
     }
 
     public void touchedKeybord(int number)
@@ -582,7 +777,7 @@ public class UIController : MonoBehaviour
         passcodeText.text = currentCode.ToString();
         if (currentDigit == 4)
         {
-            if (currentCode == PlayerPrefs.GetInt("passcode", 0))
+            if (currentCode == PlayerPrefs.GetInt("Passcode", 0))
             {
                 Destroy(secretWall);
                 closePasscodeView();

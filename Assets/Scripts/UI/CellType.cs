@@ -5,6 +5,8 @@ using UnityEngine;
 public enum CellType
 {
     notSelected,
+    item,
+    crystal,
     deposit,
     sell,
     buy

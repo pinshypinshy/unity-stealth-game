@@ -41,7 +41,7 @@ public class EnemyMovement : MonoBehaviour
 
             if (IsPlayerInSight())
             {
-                if (!isChasing && !PlayerScript.isInBox) StartChasing();
+                if (!PlayerScript.isInBox) StartChasing();
             }
             else
             {
