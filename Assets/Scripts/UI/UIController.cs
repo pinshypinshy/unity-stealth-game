@@ -18,10 +18,10 @@ public class UIController : MonoBehaviour
     [SerializeField] private Button resetButton;
     [SerializeField] private Button resetButton_clear;
     //敵アラート
-    [SerializeField] private Image alartImageUpper;
-    [SerializeField] private Image alartImageDowner;
-    float alartSpeed = 0.6f;
-    public bool alartSpeedUp;
+    [SerializeField] private Image alertImageUpper;
+    [SerializeField] private Image alertImageDowner;
+    float alertSpeed = 0.6f;
+    public bool alertSpeedUp;
     float maxAlpha = 50 / 255f;
     public bool isChasing;
     bool wasChasing = false;
@@ -110,7 +110,7 @@ public class UIController : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "Floor_1")
         {
-            EnemyAlart();
+            EnemyAlert();
             hpText.text = $"HP: {PlayerScript.hp}";
         }
 
@@ -147,10 +147,10 @@ public class UIController : MonoBehaviour
     }
 
     //敵アラート処理
-    public void EnemyAlart()
+    public void EnemyAlert()
     {
-        if (alartSpeedUp) alartSpeed = 0.9f;
-        else alartSpeed = 0.6f;
+        if (alertSpeedUp) alertSpeed = 0.9f;
+        else alertSpeed = 0.6f;
 
         if (isChasing)
         {
@@ -159,7 +159,7 @@ public class UIController : MonoBehaviour
                 chaseStartTime = Time.time;
                 wasChasing = true;
             }
-            currentAlpha = Mathf.PingPong((Time.time - chaseStartTime) * alartSpeed, maxAlpha);
+            currentAlpha = Mathf.PingPong((Time.time - chaseStartTime) * alertSpeed, maxAlpha);
         }
         else
         {
@@ -170,10 +170,10 @@ public class UIController : MonoBehaviour
             currentAlpha = Mathf.MoveTowards(currentAlpha, 0f, fadeOutSpeed * Time.deltaTime);
         }
 
-        Color c = alartImageUpper.color;
+        Color c = alertImageUpper.color;
         c.a = currentAlpha;
-        alartImageUpper.color = c;
-        alartImageDowner.color = c;
+        alertImageUpper.color = c;
+        alertImageDowner.color = c;
     }
 
     //アイテムボタン処理
@@ -357,7 +357,7 @@ public class UIController : MonoBehaviour
             }
             if (HelmetStatus.chargeLevel < 100f) activateButtonText.text = "結晶を補充する";
             else activateButtonText.text = "記憶を再生する";
-            
+
             Debug.Log($"chargeLevel:{HelmetStatus.chargeLevel}");
         }
     }

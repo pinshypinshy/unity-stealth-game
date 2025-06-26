@@ -36,8 +36,8 @@ public class EnemyMovement : MonoBehaviour
         if (distanceToPlayer <= detectionRadius)
         {
             //警告レベル設定
-            if (distanceToPlayer <= detectionRadius * 0.4) UI.alartSpeedUp = true;
-            else UI.alartSpeedUp = false;
+            if (distanceToPlayer <= detectionRadius * 0.4) UI.alertSpeedUp = true;
+            else UI.alertSpeedUp = false;
 
             if (IsPlayerInSight())
             {
@@ -179,6 +179,11 @@ public class EnemyMovement : MonoBehaviour
             if (checkingTag == tag) return true;
         }
         return false;
+    }
+
+    public void AlertToPosition(Vector3 alertPos)
+    {
+        agent.SetDestination(alertPos);
     }
 
     void OnDrawGizmosSelected()

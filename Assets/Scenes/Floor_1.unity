@@ -1431,7 +1431,7 @@ GameObject:
   - component: {fileID: 7158370}
   - component: {fileID: 7158369}
   - component: {fileID: 7158368}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1601,7 +1601,7 @@ GameObject:
   - component: {fileID: 7521565}
   - component: {fileID: 7521564}
   - component: {fileID: 7521563}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6809,7 +6809,7 @@ GameObject:
   - component: {fileID: 24407532}
   - component: {fileID: 24407531}
   - component: {fileID: 24407530}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7214,7 +7214,7 @@ GameObject:
   - component: {fileID: 26262090}
   - component: {fileID: 26262089}
   - component: {fileID: 26262088}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17615,7 +17615,7 @@ GameObject:
   - component: {fileID: 67838740}
   - component: {fileID: 67838739}
   - component: {fileID: 67838738}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19240,7 +19240,7 @@ GameObject:
   - component: {fileID: 72968655}
   - component: {fileID: 72968654}
   - component: {fileID: 72968653}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20403,7 +20403,7 @@ GameObject:
   - component: {fileID: 77050979}
   - component: {fileID: 77050978}
   - component: {fileID: 77050977}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21338,7 +21338,7 @@ GameObject:
   - component: {fileID: 79611401}
   - component: {fileID: 79611400}
   - component: {fileID: 79611399}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33364,7 +33364,7 @@ GameObject:
   m_Component:
   - component: {fileID: 123363841}
   m_Layer: 5
-  m_Name: AlartUI
+  m_Name: AlertUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37872,7 +37872,7 @@ GameObject:
   - component: {fileID: 142836547}
   - component: {fileID: 142836546}
   - component: {fileID: 142836545}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44921,7 +44921,7 @@ GameObject:
   - component: {fileID: 170605771}
   - component: {fileID: 170605770}
   - component: {fileID: 170605769}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45591,7 +45591,7 @@ GameObject:
   - component: {fileID: 172947720}
   - component: {fileID: 172947719}
   - component: {fileID: 172947718}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50470,7 +50470,7 @@ GameObject:
   - component: {fileID: 194956275}
   - component: {fileID: 194956274}
   - component: {fileID: 194956273}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51412,7 +51412,7 @@ GameObject:
   - component: {fileID: 198682716}
   - component: {fileID: 198682715}
   - component: {fileID: 198682714}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65224,7 +65224,7 @@ GameObject:
   - component: {fileID: 255986845}
   - component: {fileID: 255986844}
   - component: {fileID: 255986843}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67385,7 +67385,7 @@ GameObject:
   - component: {fileID: 264380440}
   - component: {fileID: 264380439}
   - component: {fileID: 264380438}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_3
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -87347,7 +87347,7 @@ GameObject:
   - component: {fileID: 343887734}
   - component: {fileID: 343887733}
   - component: {fileID: 343887732}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93653,7 +93653,7 @@ GameObject:
   - component: {fileID: 370948586}
   - component: {fileID: 370948585}
   - component: {fileID: 370948584}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103506,7 +103506,7 @@ GameObject:
   - component: {fileID: 411499337}
   - component: {fileID: 411499336}
   - component: {fileID: 411499335}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -119515,7 +119515,7 @@ GameObject:
   - component: {fileID: 464170768}
   - component: {fileID: 464170767}
   - component: {fileID: 464170766}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124017,7 +124017,7 @@ GameObject:
   - component: {fileID: 479309472}
   - component: {fileID: 479309471}
   - component: {fileID: 479309470}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125569,7 +125569,7 @@ GameObject:
   - component: {fileID: 485835678}
   - component: {fileID: 485835677}
   - component: {fileID: 485835676}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133909,7 +133909,7 @@ GameObject:
   - component: {fileID: 519679924}
   - component: {fileID: 519679923}
   m_Layer: 5
-  m_Name: AlartImageDowner
+  m_Name: AlertImageDowner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -135867,7 +135867,7 @@ GameObject:
   - component: {fileID: 526698595}
   - component: {fileID: 526698594}
   - component: {fileID: 526698593}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_5
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -140936,7 +140936,7 @@ GameObject:
   - component: {fileID: 546278269}
   - component: {fileID: 546278268}
   - component: {fileID: 546278267}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145271,7 +145271,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 564722767}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -166978,7 +166978,7 @@ GameObject:
   - component: {fileID: 643633714}
   - component: {fileID: 643633713}
   - component: {fileID: 643633712}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -170783,7 +170783,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 662098194}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -171841,7 +171841,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 665341162}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -172975,7 +172975,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 670313748}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -173425,7 +173425,7 @@ GameObject:
   - component: {fileID: 671599122}
   - component: {fileID: 671599121}
   - component: {fileID: 671599120}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -173595,7 +173595,7 @@ GameObject:
   - component: {fileID: 672580890}
   - component: {fileID: 672580889}
   - component: {fileID: 672580888}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -177854,7 +177854,7 @@ GameObject:
   - component: {fileID: 692232232}
   - component: {fileID: 692232231}
   - component: {fileID: 692232230}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180630,7 +180630,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 704178201}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182445,7 +182445,7 @@ GameObject:
   - component: {fileID: 710747007}
   - component: {fileID: 710747006}
   - component: {fileID: 710747005}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182556,7 +182556,7 @@ GameObject:
   - component: {fileID: 711196434}
   - component: {fileID: 711196433}
   - component: {fileID: 711196432}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_11
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -202368,7 +202368,7 @@ GameObject:
   - component: {fileID: 788617861}
   - component: {fileID: 788617860}
   - component: {fileID: 788617859}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -203029,7 +203029,7 @@ GameObject:
   - component: {fileID: 791661236}
   - component: {fileID: 791661235}
   - component: {fileID: 791661234}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_4
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -203178,7 +203178,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 791972973}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -203930,7 +203930,7 @@ GameObject:
   - component: {fileID: 794380404}
   - component: {fileID: 794380403}
   - component: {fileID: 794380402}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -208769,7 +208769,7 @@ GameObject:
   - component: {fileID: 811131344}
   - component: {fileID: 811131343}
   - component: {fileID: 811131342}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218298,7 +218298,7 @@ GameObject:
   - component: {fileID: 844652776}
   - component: {fileID: 844652775}
   - component: {fileID: 844652774}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -221873,7 +221873,7 @@ GameObject:
   - component: {fileID: 857368236}
   - component: {fileID: 857368235}
   - component: {fileID: 857368234}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226855,7 +226855,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 874886212}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -231775,7 +231775,7 @@ GameObject:
   - component: {fileID: 892858345}
   - component: {fileID: 892858344}
   - component: {fileID: 892858343}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -238270,7 +238270,7 @@ GameObject:
   - component: {fileID: 916952177}
   - component: {fileID: 916952176}
   - component: {fileID: 916952175}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -240050,7 +240050,7 @@ GameObject:
   - component: {fileID: 925535831}
   - component: {fileID: 925535830}
   - component: {fileID: 925535829}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_7
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -246110,7 +246110,7 @@ GameObject:
   - component: {fileID: 950557353}
   - component: {fileID: 950557352}
   - component: {fileID: 950557351}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -251527,7 +251527,7 @@ GameObject:
   - component: {fileID: 972256998}
   - component: {fileID: 972256997}
   - component: {fileID: 972256996}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -260810,7 +260810,7 @@ GameObject:
   - component: {fileID: 1006604286}
   - component: {fileID: 1006604285}
   - component: {fileID: 1006604284}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -261489,7 +261489,7 @@ GameObject:
   - component: {fileID: 1008354867}
   - component: {fileID: 1008354866}
   - component: {fileID: 1008354865}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -270873,7 +270873,7 @@ GameObject:
   - component: {fileID: 1045681657}
   - component: {fileID: 1045681656}
   - component: {fileID: 1045681655}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -273894,7 +273894,7 @@ GameObject:
   - component: {fileID: 1060700311}
   - component: {fileID: 1060700310}
   - component: {fileID: 1060700309}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_6
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -277838,7 +277838,7 @@ GameObject:
   - component: {fileID: 1079372781}
   - component: {fileID: 1079372780}
   - component: {fileID: 1079372779}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -278624,7 +278624,7 @@ GameObject:
   - component: {fileID: 1082994265}
   - component: {fileID: 1082994264}
   - component: {fileID: 1082994263}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_9
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -278867,7 +278867,7 @@ GameObject:
   - component: {fileID: 1083497894}
   - component: {fileID: 1083497893}
   - component: {fileID: 1083497892}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -300293,7 +300293,7 @@ GameObject:
   - component: {fileID: 1162433435}
   - component: {fileID: 1162433434}
   - component: {fileID: 1162433433}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -303903,7 +303903,7 @@ GameObject:
   - component: {fileID: 1175530301}
   - component: {fileID: 1175530300}
   - component: {fileID: 1175530299}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -304723,7 +304723,7 @@ GameObject:
   - component: {fileID: 1177816802}
   - component: {fileID: 1177816801}
   - component: {fileID: 1177816800}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312345,7 +312345,7 @@ GameObject:
   - component: {fileID: 1208716067}
   - component: {fileID: 1208716066}
   - component: {fileID: 1208716065}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316403,7 +316403,7 @@ GameObject:
   - component: {fileID: 1231006452}
   - component: {fileID: 1231006451}
   - component: {fileID: 1231006450}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -317118,7 +317118,7 @@ GameObject:
   - component: {fileID: 1232925764}
   - component: {fileID: 1232925763}
   - component: {fileID: 1232925762}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -317703,7 +317703,7 @@ GameObject:
   - component: {fileID: 1234961299}
   - component: {fileID: 1234961298}
   - component: {fileID: 1234961297}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -319108,7 +319108,7 @@ GameObject:
   - component: {fileID: 1239347881}
   - component: {fileID: 1239347880}
   - component: {fileID: 1239347879}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -331153,7 +331153,7 @@ GameObject:
   - component: {fileID: 1285772345}
   - component: {fileID: 1285772344}
   - component: {fileID: 1285772343}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -332760,7 +332760,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1291604735}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -334977,7 +334977,7 @@ GameObject:
   - component: {fileID: 1300311996}
   - component: {fileID: 1300311997}
   - component: {fileID: 1300311998}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -340440,7 +340440,7 @@ GameObject:
   - component: {fileID: 1326583276}
   - component: {fileID: 1326583275}
   - component: {fileID: 1326583274}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -344550,7 +344550,7 @@ GameObject:
   - component: {fileID: 1344276988}
   - component: {fileID: 1344276987}
   - component: {fileID: 1344276986}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -347599,7 +347599,7 @@ GameObject:
   - component: {fileID: 1354654788}
   - component: {fileID: 1354654787}
   - component: {fileID: 1354654786}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -348734,7 +348734,7 @@ GameObject:
   - component: {fileID: 1360503794}
   - component: {fileID: 1360503793}
   - component: {fileID: 1360503792}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -359845,7 +359845,7 @@ GameObject:
   - component: {fileID: 1405463263}
   - component: {fileID: 1405463262}
   - component: {fileID: 1405463261}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -367190,7 +367190,7 @@ GameObject:
   - component: {fileID: 1434994954}
   - component: {fileID: 1434994953}
   - component: {fileID: 1434994952}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_10
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -373869,7 +373869,7 @@ GameObject:
   - component: {fileID: 1465269712}
   - component: {fileID: 1465269711}
   - component: {fileID: 1465269710}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -374251,7 +374251,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1466277170}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -378199,7 +378199,7 @@ GameObject:
   - component: {fileID: 1482733534}
   - component: {fileID: 1482733533}
   - component: {fileID: 1482733532}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -386660,9 +386660,9 @@ MonoBehaviour:
   retryButton: {fileID: 524780868}
   resetButton: {fileID: 1619608011}
   resetButton_clear: {fileID: 1770236152}
-  alartImageUpper: {fileID: 1772347244}
-  alartImageDowner: {fileID: 519679923}
-  alartSpeedUp: 0
+  alertImageUpper: {fileID: 1772347244}
+  alertImageDowner: {fileID: 519679923}
+  alertSpeedUp: 0
   isChasing: 0
   itemUI: {fileID: 897119823}
   itemButton: {fileID: 832995329}
@@ -389589,7 +389589,7 @@ GameObject:
   - component: {fileID: 1532311282}
   - component: {fileID: 1532311281}
   - component: {fileID: 1532311280}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: glasses
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391405,7 +391405,7 @@ GameObject:
   - component: {fileID: 1541790351}
   - component: {fileID: 1541790350}
   - component: {fileID: 1541790349}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -394009,7 +394009,7 @@ GameObject:
   - component: {fileID: 1551882629}
   - component: {fileID: 1551882628}
   - component: {fileID: 1551882627}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -396934,7 +396934,7 @@ GameObject:
   - component: {fileID: 1563165967}
   - component: {fileID: 1563165966}
   - component: {fileID: 1563165965}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -398319,7 +398319,7 @@ GameObject:
   - component: {fileID: 1568469377}
   - component: {fileID: 1568469376}
   - component: {fileID: 1568469375}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -414424,7 +414424,7 @@ GameObject:
   - component: {fileID: 1626310589}
   - component: {fileID: 1626310588}
   - component: {fileID: 1626310587}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_8
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -414829,7 +414829,7 @@ GameObject:
   - component: {fileID: 1628636970}
   - component: {fileID: 1628636969}
   - component: {fileID: 1628636968}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -419389,7 +419389,7 @@ GameObject:
   - component: {fileID: 1647138302}
   - component: {fileID: 1647138301}
   - component: {fileID: 1647138300}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -421462,7 +421462,7 @@ GameObject:
   - component: {fileID: 1652414888}
   - component: {fileID: 1652414887}
   - component: {fileID: 1652414886}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -425731,7 +425731,7 @@ GameObject:
   - component: {fileID: 1666554270}
   - component: {fileID: 1666554269}
   - component: {fileID: 1666554268}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -432628,7 +432628,7 @@ GameObject:
   - component: {fileID: 1693580138}
   - component: {fileID: 1693580137}
   - component: {fileID: 1693580136}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -434065,7 +434065,7 @@ GameObject:
   - component: {fileID: 1698778944}
   - component: {fileID: 1698778943}
   - component: {fileID: 1698778942}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -437602,7 +437602,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1711125818}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -447509,7 +447509,7 @@ GameObject:
   - component: {fileID: 1752291984}
   - component: {fileID: 1752291983}
   - component: {fileID: 1752291982}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -453075,7 +453075,7 @@ GameObject:
   - component: {fileID: 1772347245}
   - component: {fileID: 1772347244}
   m_Layer: 5
-  m_Name: AlartImageUpper
+  m_Name: AlertImageUpper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -461982,7 +461982,7 @@ GameObject:
   - component: {fileID: 1807756984}
   - component: {fileID: 1807756983}
   - component: {fileID: 1807756982}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -471633,7 +471633,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1844736330}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -497339,7 +497339,7 @@ GameObject:
   - component: {fileID: 1939473053}
   - component: {fileID: 1939473052}
   - component: {fileID: 1939473051}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -498329,7 +498329,7 @@ GameObject:
   - component: {fileID: 1941044319}
   - component: {fileID: 1941044318}
   - component: {fileID: 1941044317}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -508965,7 +508965,7 @@ GameObject:
   - component: {fileID: 1983394782}
   - component: {fileID: 1983394781}
   - component: {fileID: 1983394780}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -509625,7 +509625,7 @@ GameObject:
   - component: {fileID: 1986035189}
   - component: {fileID: 1986035188}
   - component: {fileID: 1986035187}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -511463,6 +511463,127 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ee24e119d4e40b74e82fa4ef4de7e2ec, type: 3}
+--- !u!1 &1992515918
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1992515922}
+  - component: {fileID: 1992515921}
+  - component: {fileID: 1992515920}
+  - component: {fileID: 1992515919}
+  - component: {fileID: 1992515923}
+  m_Layer: 0
+  m_Name: TrapPlatform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1992515919
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992515918}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1992515920
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992515918}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1992515921
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992515918}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1992515922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992515918}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -35, y: 0.1, z: -10.5}
+  m_LocalScale: {x: 5, y: 0.2, z: 5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1992515923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992515918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 423488729c4d243b3b5db836bf1fd70e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &1992607475
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -520813,7 +520934,7 @@ GameObject:
   - component: {fileID: 2026394511}
   - component: {fileID: 2026394510}
   - component: {fileID: 2026394509}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: arm_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -527868,7 +527989,7 @@ GameObject:
   - component: {fileID: 2052692503}
   - component: {fileID: 2052692502}
   - component: {fileID: 2052692501}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -543001,7 +543122,7 @@ GameObject:
   - component: {fileID: 2115945603}
   - component: {fileID: 2115945602}
   - component: {fileID: 2115945601}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: leg_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -543995,7 +544116,7 @@ GameObject:
   - component: {fileID: 2119524994}
   - component: {fileID: 2119524993}
   - component: {fileID: 2119524992}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -549739,7 +549860,7 @@ GameObject:
   - component: {fileID: 2143512194}
   - component: {fileID: 2143512193}
   - component: {fileID: 2143512192}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: face
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -550782,3 +550903,4 @@ SceneRoots:
   - {fileID: 43992333}
   - {fileID: 210760324}
   - {fileID: 1604462610}
+  - {fileID: 1992515922}
