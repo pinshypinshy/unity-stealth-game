@@ -4,15 +4,22 @@ using UnityEngine;
 
 public class NoisyPlatform : MonoBehaviour
 {
-    float alertRadius = 20f;
+    float alertRadius = 30f;
     [SerializeField] private LayerMask enemyLayer;
+    AudioSource audioSource;
+    [SerializeField] private AudioClip trapSound;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
 
     private void OnTriggerEnter(Collider col)
     {
         if (col.gameObject.tag == "Player")
         {
             AlertNearbyEnemies();
-            Debug.Log("プレイヤーを検出");
+            audioSource.PlayOneShot(trapSound);
         }
     }
 
