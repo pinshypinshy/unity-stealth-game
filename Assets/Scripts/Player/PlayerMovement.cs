@@ -4,14 +4,18 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private Transform cameraPivotTransform;
     public static float walkSpeed = 3f;         // 通常の歩く速度
     public static float runSpeed = 5f;          // Shiftを押しているときの速度
     public Transform cameraTransform;
+    bool wasMoving;
 
     private Rigidbody rb;
     private Animator animator;
     string currentAnimation = "";
     Vector3 lastPos;
+    public bool isWarping = false;
+    public bool isOnTrap = false;
     AudioController audioController;
     // Start is called before the first frame update
     void Start()
@@ -25,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         if (PlayerScript.isInBox) return;
+        if (isWarping) return;
 
         SetSpeed();
         SetAnimation();
@@ -38,8 +43,8 @@ public class PlayerMovement : MonoBehaviour
         if (inputDirection.magnitude >= 0.1f)
         {
             // カメラの向きに基づいて方向を変換
-            Vector3 camForward = cameraTransform.forward;
-            Vector3 camRight = cameraTransform.right;
+            Vector3 camForward = cameraPivotTransform.forward;
+            Vector3 camRight = cameraPivotTransform.right;
 
             // 水平方向だけ使う（Y軸の影響を除く）
             camForward.y = 0f;
@@ -60,8 +65,10 @@ public class PlayerMovement : MonoBehaviour
 
             // プレイヤーの向きを移動方向に合わせる（オプション）
             Quaternion targetRotation = Quaternion.LookRotation(moveDir);
-            rb.rotation = Quaternion.Slerp(rb.rotation, targetRotation, 1f * Time.fixedDeltaTime);
+            //rb.rotation = Quaternion.Slerp(rb.rotation, targetRotation, 1f * Time.fixedDeltaTime);
+            rb.rotation = targetRotation;
         }
+        wasMoving = GetMoveKey();
     }
 
     void SetSpeed()
@@ -107,7 +114,15 @@ public class PlayerMovement : MonoBehaviour
 
     public void ReportFootsteps()
     {
-        audioController.PlayFootsteps();
+        if (!isOnTrap)
+        {
+            audioController.PlayFootsteps();
+        }
+        else
+        {
+            audioController.PlayTrapSound();
+        }
+        
     }
 
     public void HideInBox(GameObject boxObj)

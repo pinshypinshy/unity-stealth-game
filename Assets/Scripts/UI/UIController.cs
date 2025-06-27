@@ -7,6 +7,7 @@ using static ItemUtil;
 
 public class UIController : MonoBehaviour
 {
+    [SerializeField] private GameObject startView;
     [SerializeField] private GameObject mainUI;
     //HP
     [SerializeField] private Text hpText;
@@ -90,12 +91,14 @@ public class UIController : MonoBehaviour
     private GameManager gameManager;
     private PlayerScript playerScript_instance;
     private PlayerMovement playerMovement;
+    private AudioController audioController;
 
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         playerScript_instance = GameObject.Find("Player").GetComponent<PlayerScript>();
         playerMovement = GameObject.Find("Player").GetComponent<PlayerMovement>();
+        audioController = GameObject.Find("AudioController").GetComponent<AudioController>();
         if (SceneManager.GetActiveScene().name == "Floor_1")
         {
             hpText.text = $"HP: {PlayerScript.hp}";
@@ -113,6 +116,12 @@ public class UIController : MonoBehaviour
         {
             UseTool();
         }
+
+        if (!GameManager.isStarted)
+        {
+            Time.timeScale = 0;
+            startView.SetActive(true);
+        }
     }
 
     void Update()
@@ -123,6 +132,16 @@ public class UIController : MonoBehaviour
             hpText.text = $"HP: {PlayerScript.hp}";
         }
 
+        
+        if (!GameManager.isStarted)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                GameManager.isStarted = true;
+                Time.timeScale = 1f;
+                startView.SetActive(false);
+            }
+        }
     }
 
     //ゲーム結果処理
@@ -143,6 +162,7 @@ public class UIController : MonoBehaviour
 
     public void touchedRetryButton()
     {
+        audioController.PlayButtonSound();
         gameManager.Initialize();
         SceneManager.LoadScene("Floor_1");
         Time.timeScale = 1;
@@ -150,6 +170,7 @@ public class UIController : MonoBehaviour
 
     public void touchedResetButton()
     {
+        audioController.PlayButtonSound();
         gameManager.CompletelyInitialize();
         SceneManager.LoadScene("Floor_1");
         Time.timeScale = 1;
@@ -188,6 +209,7 @@ public class UIController : MonoBehaviour
     //アイテムボタン処理
     public void touchedItemsButton()
     {
+        audioController.PlayButtonSound();
         if (!isVisibleItemView)
         {
             HideAllActionButton();
@@ -208,21 +230,6 @@ public class UIController : MonoBehaviour
             selectButton.gameObject.SetActive(false);
             selectedItem_item = ItemList.None;
         }
-    }
-
-    string SearchOwnedItems()
-    {
-        if (PlayerScript.ownedItems.Count == 0)
-        {
-            return "アイテムがありません。";
-        }
-
-        string newText = "";
-        foreach (KeyValuePair<string, int> pair in PlayerScript.ownedItems)
-        {
-            newText += pair.Key + " " + pair.Value.ToString() + "\n";
-        }
-        return newText;
     }
 
     void RefreshAllCell_item()
@@ -311,6 +318,7 @@ public class UIController : MonoBehaviour
 
     public void touchedSelectButton()
     {
+        audioController.PlayButtonSound();
         if (GetItemCategory(selectedItem_item) == ItemCategory.tool)
         {
             PlayerScript.usingTool = selectedItem_item;
@@ -339,6 +347,7 @@ public class UIController : MonoBehaviour
 
     public void ActivateTool()
     {
+        audioController.PlayButtonSound();
         if (PlayerScript.usingTool == ItemList.Helmet)
         {
             if (HelmetStatus.sleepingMemories.Count == 0)
@@ -374,6 +383,8 @@ public class UIController : MonoBehaviour
     void SelectCrystal()
     {
         mainUI.SetActive(false);
+        isShowingView = true;
+        HideAllActionButton();
         crystalSelectUI.SetActive(true);
         RefreshAllCell_crystal();
     }
@@ -400,6 +411,7 @@ public class UIController : MonoBehaviour
 
     public void touchedCrystalConfirmButton()
     {
+        audioController.PlayButtonSound();
         if (selectedCrystal_crystal == ItemList.None)
             return;
         PlayerScript.ownedItems[selectedCrystal_crystal.ToString()] -= 1;
@@ -422,14 +434,17 @@ public class UIController : MonoBehaviour
 
     public void CloseCrystalView()
     {
+        audioController.PlayButtonSound();
         selectedCrystal_crystal = ItemList.None;
         mainUI.SetActive(true);
         crystalSelectUI.SetActive(false);
+        isShowingView = false;
         UseTool();
     }
 
     public void BackToInventory()
     {
+        audioController.PlayButtonSound();
         toolUI.SetActive(false);
         PlayerScript.usingTool = ItemList.None;
     }
@@ -443,6 +458,7 @@ public class UIController : MonoBehaviour
 
     public void CloseMemoryView()
     {
+        audioController.PlayButtonSound();
         memoryUI.SetActive(false);
         mainUI.SetActive(true);
         memoryText.text = "";
@@ -517,6 +533,7 @@ public class UIController : MonoBehaviour
 
     public void touchedGetButton()
     {
+        audioController.PlayGetSound();
         getButton.gameObject.SetActive(false);
         string itemName = currentTarget.GetComponent<ItemGetScript>().itemName;
         string itemID = currentTarget.GetComponent<ItemGetScript>().itemID;
@@ -544,6 +561,7 @@ public class UIController : MonoBehaviour
     //預ける処理
     public void touchedDepositButton()
     {
+        audioController.PlayButtonSound();
         mainUI.SetActive(false);
         HideAllActionButton();
         isShowingView = true;
@@ -553,6 +571,7 @@ public class UIController : MonoBehaviour
 
     public void CloseDepositView()
     {
+        audioController.PlayButtonSound();
         mainUI.SetActive(true);
         isShowingView = false;
         depositUI.SetActive(false);
@@ -623,6 +642,7 @@ public class UIController : MonoBehaviour
     //売る処理
     public void touchedSellButton()
     {
+        audioController.PlayButtonSound();
         mainUI.SetActive(false);
         HideAllActionButton();
         coinText.gameObject.SetActive(true);
@@ -633,6 +653,7 @@ public class UIController : MonoBehaviour
 
     public void CloseSellView()
     {
+        audioController.PlayButtonSound();
         mainUI.SetActive(true);
         isShowingView = false;
         sellUI.SetActive(false);
@@ -642,6 +663,7 @@ public class UIController : MonoBehaviour
 
     public void touchedSellConfirmButton()
     {
+        audioController.PlayButtonSound();
         if (selectedCrystal_sell == ItemList.None)
             return;
         PlayerScript.ownedItems[selectedCrystal_sell.ToString()] -= 1;
@@ -689,6 +711,7 @@ public class UIController : MonoBehaviour
     //買う処理
     public void toucedBuyButton()
     {
+        audioController.PlayButtonSound();
         mainUI.SetActive(false);
         HideAllActionButton();
         coinText.gameObject.SetActive(true);
@@ -699,6 +722,7 @@ public class UIController : MonoBehaviour
 
     public void closeBuyView()
     {
+        audioController.PlayButtonSound();
         mainUI.SetActive(true);
         isShowingView = false;
         buyUI.SetActive(false);
@@ -708,6 +732,7 @@ public class UIController : MonoBehaviour
 
     public void toucedBuyConfirmButton()
     {
+        audioController.PlayButtonSound();
         if (selectedItem_buy == ItemList.None) return;
 
         if (PlayerScript.coins < GetItemPrice(selectedItem_buy))
@@ -802,6 +827,14 @@ public class UIController : MonoBehaviour
 
     public void touchedToggleBoxHideButton()
     {
+        if (currentTarget.tag == "Closet")
+        {
+            audioController.PlayClosetSound();
+        }
+        if (currentTarget.tag == "Barrel")
+        {
+            audioController.PlayBarrelSound();
+        }
         if (!PlayerScript.isInBox)
         {
             PlayerScript.isInBox = true;

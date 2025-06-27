@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerCamera : MonoBehaviour
 {
+    [SerializeField] private Transform cameraPivot;
     [SerializeField] private GameObject mainCamera;
     float mouseSensitivity = 600f; //WebGLでBuild時100f
 
@@ -36,7 +37,7 @@ public class PlayerCamera : MonoBehaviour
         mainCamera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
         // プレイヤーの体を左右に回転
-        transform.Rotate(Vector3.up * mouseX);
+        cameraPivot.Rotate(Vector3.up * mouseX);
     }
 
     public void ZoomIn()

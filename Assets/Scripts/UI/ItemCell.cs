@@ -14,6 +14,12 @@ public class ItemCell : MonoBehaviour
     private int itemCount;
     private bool isOwned; // true: 所持→預ける, false: 預け→所持
     private UIController UI;
+    private AudioController audioController;
+
+    void Start()
+    {
+        audioController = GameObject.Find("AudioController").GetComponent<AudioController>();
+    }
 
     public void Initialize_item(ItemList item, int count, UIController controller)
     {
@@ -85,6 +91,7 @@ public class ItemCell : MonoBehaviour
 
     public void OnClick()
     {
+        audioController.PlayButtonSound();
         if (cellType == CellType.item)
         {
             UI.touchedCell_item(itemList, this.gameObject);

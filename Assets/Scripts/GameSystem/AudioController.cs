@@ -10,6 +10,11 @@ public class AudioController : MonoBehaviour
     [SerializeField] AudioClip doorSound;
     [SerializeField] AudioClip doorNoise;
     [SerializeField] AudioClip alertSound;
+    [SerializeField] AudioClip buttonSound;
+    [SerializeField] AudioClip warpSound;
+    [SerializeField] AudioClip closetSound;
+    [SerializeField] AudioClip barrelSound;
+    [SerializeField] AudioClip getSound;
 
     void Start()
     {
@@ -45,5 +50,30 @@ public class AudioController : MonoBehaviour
             yield return new WaitForSeconds(delay);
             audioSource.PlayOneShot(audioClip);
         }
+    }
+
+    public void PlayButtonSound()
+    {
+        audioSource.PlayOneShot(buttonSound);
+    }
+
+    public void PlayWarpSound()
+    {
+        audioSource.PlayOneShot(warpSound);
+    }
+
+    public void PlayClosetSound()
+    {
+        audioSource.PlayOneShot(closetSound);
+    }
+
+    public void PlayBarrelSound()
+    {
+        audioSource.PlayOneShot(barrelSound);
+    }
+
+    public void PlayGetSound()
+    {
+        audioSource.PlayOneShot(getSound);
     }
 }

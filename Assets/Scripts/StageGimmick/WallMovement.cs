@@ -72,6 +72,5 @@ public class WallMovement : MonoBehaviour
         yield return new WaitForSeconds(3.0f);
         isActive = false;
         audioController.PlayDoorSound();
-        gameManager.AlertNearbyEnemies(defaultPos, 20f, "自動ドアがプレイヤーの検出を報告");
     }
 }
