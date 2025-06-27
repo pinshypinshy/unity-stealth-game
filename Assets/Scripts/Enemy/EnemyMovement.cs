@@ -5,7 +5,6 @@ using UnityEngine.AI;
 
 public class EnemyMovement : MonoBehaviour
 {
-    private float speed = 1.0f;
     private Transform player;
     [SerializeField] private Transform[] patrolPoints;
     private int currentPatrolIndex = 0;
@@ -183,6 +182,7 @@ public class EnemyMovement : MonoBehaviour
 
     public void AlertToPosition(Vector3 alertPos)
     {
+        if (isChasing) return;
         agent.SetDestination(alertPos);
     }
 

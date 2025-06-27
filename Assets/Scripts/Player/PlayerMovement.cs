@@ -12,11 +12,13 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
     string currentAnimation = "";
     Vector3 lastPos;
+    AudioController audioController;
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
+        audioController = GameObject.Find("AudioController").GetComponent<AudioController>();
     }
 
     // Update is called once per frame
@@ -101,6 +103,11 @@ public class PlayerMovement : MonoBehaviour
             if (Input.GetKey(key)) return true;
         }
         return false;
+    }
+
+    public void ReportFootsteps()
+    {
+        audioController.PlayFootsteps();
     }
 
     public void HideInBox(GameObject boxObj)

@@ -5,10 +5,13 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     UIController UI;
+    AudioController audioController;
+    [SerializeField] private LayerMask enemyLayer;
     // Start is called before the first frame update
     void Start()
     {
         UI = GameObject.Find("UIController").GetComponent<UIController>();
+        audioController = GameObject.Find("AudioController").GetComponent<AudioController>();
     }
 
     // Update is called once per frame
@@ -47,5 +50,25 @@ public class GameManager : MonoBehaviour
     {
         Initialize();
         PlayerPrefs.DeleteAll();
+    }
+
+    public void AlertNearbyEnemies(Vector3 alertPos, float alertRadius, string alertMessage)
+    {
+        Collider[] hits = Physics.OverlapSphere(alertPos, alertRadius, enemyLayer);
+
+        if (hits.Length > 0)
+        {
+            audioController.PlayAlertSound();
+            Debug.Log(alertMessage);
+        }
+
+        foreach (Collider hit in hits)
+        {
+            EnemyMovement enemy = hit.GetComponentInParent<EnemyMovement>();
+            if (enemy != null)
+            {
+                enemy.AlertToPosition(alertPos);
+            }
+        }
     }
 }

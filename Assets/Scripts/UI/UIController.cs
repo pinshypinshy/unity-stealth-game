@@ -88,14 +88,18 @@ public class UIController : MonoBehaviour
     [SerializeField] private Text toggleBoxHideButtonText;
     //スクリプト参照
     private GameManager gameManager;
-    private PlayerScript playerScript;
+    private PlayerScript playerScript_instance;
     private PlayerMovement playerMovement;
 
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        playerScript = GameObject.Find("Player").GetComponent<PlayerScript>();
+        playerScript_instance = GameObject.Find("Player").GetComponent<PlayerScript>();
         playerMovement = GameObject.Find("Player").GetComponent<PlayerMovement>();
+        if (SceneManager.GetActiveScene().name == "Floor_1")
+        {
+            hpText.text = $"HP: {PlayerScript.hp}";
+        }
         if (SceneManager.GetActiveScene().name != "Floor_1")
         {
             Debug.Log("このシーンでは敵アラートは表示しません");
@@ -103,6 +107,11 @@ public class UIController : MonoBehaviour
         if (SceneManager.GetActiveScene().name == "CrystalDepot")
         {
             coinText.text = "コイン: " + PlayerScript.coins;
+        }
+
+        if (PlayerScript.usingTool != ItemList.None)
+        {
+            UseTool();
         }
     }
 
@@ -779,7 +788,7 @@ public class UIController : MonoBehaviour
         {
             if (currentCode == PlayerPrefs.GetInt("Passcode", 0))
             {
-                Destroy(secretWall);
+                secretWall.GetComponent<WallMovement>().isValid = true;
                 closePasscodeView();
             }
             else
@@ -796,14 +805,14 @@ public class UIController : MonoBehaviour
         if (!PlayerScript.isInBox)
         {
             PlayerScript.isInBox = true;
-            playerScript.SetActive_DefaultSkin(false);
+            playerScript_instance.SetActive_DefaultSkin(false);
             playerMovement.HideInBox(currentTarget);
             toggleBoxHideButtonText.text = "出る";
         }
         else
         {
             PlayerScript.isInBox = false;
-            playerScript.SetActive_DefaultSkin(true);
+            playerScript_instance.SetActive_DefaultSkin(true);
             playerMovement.LeaveBox();
             toggleBoxHideButtonText.text = "隠れる";
         }
