@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static ItemUtil;
 
 public class GameManager : MonoBehaviour
 {
@@ -23,11 +24,14 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        foreach (var item in PlayerScript.ownedItems)
+        foreach (var item_dic in PlayerScript.ownedItems)
         {
-            if (item.Key == "Passcode") continue;
-            string ownedKey = "ownedItems_" + item.Key;
-            PlayerPrefs.DeleteKey(ownedKey);
+            ItemList item = StringToItemList(item_dic.Key);
+            if (GetItemCategory(item) == ItemCategory.crystal)
+            {
+                string ownedKey = "ownedItems_" + item_dic.Key;
+                PlayerPrefs.DeleteKey(ownedKey);
+            }
         }
         PlayerScript.ownedItems = PlayerScript.defaultOwnedItems;
         UI.GameOver();
@@ -36,6 +40,7 @@ public class GameManager : MonoBehaviour
 
     public void GameClear()
     {
+        PlayerPrefs.DeleteAll();
         UI.GameClear();
         Time.timeScale = 0;
     }
@@ -45,6 +50,8 @@ public class GameManager : MonoBehaviour
         PlayerScript.hp = PlayerScript.defaultHp;
         PlayerScript.ownedItems = PlayerScript.defaultOwnedItems;
         PlayerScript.isInBox = false;
+        PlayerScript.usingTool = ItemList.None;
+        PlayerScript.hasMiniMap = false;
     }
 
     public void CompletelyInitialize()

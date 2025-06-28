@@ -4,9 +4,14 @@ using UnityEngine;
 
 public class CameraPivot : MonoBehaviour
 {
-    [SerializeField] Transform player;
+    GameObject player;
+
+    void Start()
+    {
+        player = GameObject.Find("Player");
+    }
     void Update()
     {
-        transform.position = player.position;
+        transform.position = player.transform.position;
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 public class HelmetStatus : MonoBehaviour
 {
     public static float chargeLevel;
-    public static List<ItemList> sleepingMemories = new List<ItemList> { ItemList.Passcode };
+    public static List<ItemList> sleepingMemories = new List<ItemList> { ItemList.MiniMap, ItemList.Passcode };
     public static int currentIndex;
 
     void Start()

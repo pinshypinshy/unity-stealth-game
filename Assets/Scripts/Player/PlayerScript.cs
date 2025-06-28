@@ -8,6 +8,8 @@ public class PlayerScript : MonoBehaviour
     public static int defaultHp = 3;
     public static int coins = 0;
     public static bool isInBox = false;
+    public static bool isTransparent = false;
+    public static bool hasMiniMap = false;
     public static ItemList usingTool = ItemList.None;
     bool damaged = false;
     public static Dictionary<string, int> ownedItems = new Dictionary<string, int>();
@@ -30,6 +32,16 @@ public class PlayerScript : MonoBehaviour
             int depositedCount = PlayerPrefs.GetInt($"depositedItems_{itemName}", 0);
             if (depositedCount != 0)
                 depositedItems[itemName] = depositedCount;
+        }
+
+        if (PlayerPrefs.GetInt("MiniMap", 0) == 0)
+        {
+            hasMiniMap = false;
+        }
+        else
+        {
+            ownedItems["MiniMap"] = 1;
+            hasMiniMap = true;
         }
 
         if (PlayerPrefs.GetInt("Passcode", 0) != 0)

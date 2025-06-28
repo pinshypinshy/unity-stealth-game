@@ -75,6 +75,7 @@ public class EnemyMovement : MonoBehaviour
 
     public void StartChasing()
     {
+        if (PlayerScript.isTransparent == true) return;
         isChasing = true;
         UI.isChasing = true;
         isDefaultRotation = false;

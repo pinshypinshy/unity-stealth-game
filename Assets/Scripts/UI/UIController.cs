@@ -39,6 +39,7 @@ public class UIController : MonoBehaviour
     private ItemList selectedItem_item = ItemList.None;
     [SerializeField] private Button selectButton;
     [SerializeField] private Text selectButtonText;
+    [SerializeField] private Text descriptionText_itemView;
     //装備の使用の処理
     [SerializeField] private GameObject toolUI;
     [SerializeField] private Text activateButtonText;
@@ -76,6 +77,8 @@ public class UIController : MonoBehaviour
     public ItemList selectedItem_buy = ItemList.None;
     //コイン
     [SerializeField] private Text coinText;
+    //ミニマップ
+    [SerializeField] private Image miniMapView;
     //パスコード
     [SerializeField] private GameObject passcodeUI;
     [SerializeField] private Button passcodeButton;
@@ -99,6 +102,7 @@ public class UIController : MonoBehaviour
         playerScript_instance = GameObject.Find("Player").GetComponent<PlayerScript>();
         playerMovement = GameObject.Find("Player").GetComponent<PlayerMovement>();
         audioController = GameObject.Find("AudioController").GetComponent<AudioController>();
+
         if (SceneManager.GetActiveScene().name == "Floor_1")
         {
             hpText.text = $"HP: {PlayerScript.hp}";
@@ -112,15 +116,24 @@ public class UIController : MonoBehaviour
             coinText.text = "コイン: " + PlayerScript.coins;
         }
 
+        if (!GameManager.isStarted)
+        {
+            Time.timeScale = 0;
+            startView.SetActive(true);
+        }
+
         if (PlayerScript.usingTool != ItemList.None)
         {
             UseTool();
         }
 
-        if (!GameManager.isStarted)
+        if (PlayerScript.hasMiniMap)
         {
-            Time.timeScale = 0;
-            startView.SetActive(true);
+            if (miniMapView != null) miniMapView.gameObject.SetActive(true);
+        }
+        else
+        {
+            if (miniMapView != null) miniMapView.gameObject.SetActive(false);
         }
     }
 
@@ -132,7 +145,7 @@ public class UIController : MonoBehaviour
             hpText.text = $"HP: {PlayerScript.hp}";
         }
 
-        
+
         if (!GameManager.isStarted)
         {
             if (Input.GetMouseButtonDown(0))
@@ -224,9 +237,10 @@ public class UIController : MonoBehaviour
         {
             isShowingView = false;
             isVisibleItemView = false;
-            itemButtonText.text = "アイテム";
+            itemButtonText.text = "アイテム/記憶";
             itemUI.SetActive(false);
             if (PlayerScript.usingTool != ItemList.None) toolUI.SetActive(true);
+            descriptionText_itemView.gameObject.SetActive(false);
             selectButton.gameObject.SetActive(false);
             selectedItem_item = ItemList.None;
         }
@@ -288,6 +302,9 @@ public class UIController : MonoBehaviour
 
     public void touchedCell_item(ItemList item, GameObject currentCell)
     {
+        if (GetItemCategory(item) == ItemCategory.crystal) return;
+        if (item == ItemList.MiniMap) return;
+
         Color normalColor = new Color32(142, 142, 142, 255);
         Color selectedColor = new Color32(156, 156, 156, 255);
         Button btn;
@@ -308,11 +325,17 @@ public class UIController : MonoBehaviour
         cb.normalColor = selectedColor; //ここで編集
         btn.colors = cb;
 
-        selectedItem_item = item;;
+        selectedItem_item = item;
         if (GetItemCategory(item) == ItemCategory.tool)
+        {
             selectButtonText.text = "使用";
+        }
         if (GetItemCategory(item) == ItemCategory.memory)
+        {
             selectButtonText.text = "確認";
+        }
+        descriptionText_itemView.text = GetItemDescription(item);
+        descriptionText_itemView.gameObject.SetActive(true);
         selectButton.gameObject.SetActive(true);
     }
 
@@ -325,9 +348,9 @@ public class UIController : MonoBehaviour
             UseTool();
             touchedItemsButton();
         }
-        if (GetItemCategory(selectedItem_item) == ItemCategory.memory)
+        if (selectedItem_item == ItemList.Passcode)
         {
-            CheckMemory();
+            CheckMemory(40, $"{GetDisplayName(selectedItem_item)}：{PlayerScript.ownedItems[selectedItem_item.ToString()]}");
         }
     }
 
@@ -362,15 +385,21 @@ public class UIController : MonoBehaviour
             else
             {
                 ItemList obtainedMemory = HelmetStatus.GetMemory();
+                if (obtainedMemory == ItemList.MiniMap)
+                {
+                    PlayerScript.hasMiniMap = true;
+                    PlayerPrefs.SetInt("MiniMap", 1);
+                    if (miniMapView != null) miniMapView.gameObject.SetActive(true);
+                    //アラートメッセージ
+                    CheckMemory(20, "家の間取りを思い出した\n(今後はステージ内で画面左下にマップが表示されます)");
+                }
                 if (obtainedMemory == ItemList.Passcode)
                 {
                     int code = Random.Range(1000, 10000);
                     PlayerScript.ownedItems["Passcode"] = code;
                     PlayerPrefs.SetInt("Passcode", code);
 
-                    memoryUI.SetActive(true);
-                    mainUI.SetActive(false);
-                    memoryText.text = $"{GetDisplayName(ItemList.Passcode)}：{PlayerScript.ownedItems[ItemList.Passcode.ToString()]}";
+                    CheckMemory(40, $"{GetDisplayName(ItemList.Passcode)}：{PlayerScript.ownedItems[ItemList.Passcode.ToString()]}");
                 }
             }
             if (HelmetStatus.chargeLevel < 100f) activateButtonText.text = "結晶を補充する";
@@ -449,11 +478,12 @@ public class UIController : MonoBehaviour
         PlayerScript.usingTool = ItemList.None;
     }
 
-    void CheckMemory()
+    void CheckMemory(int size, string message)
     {
         memoryUI.SetActive(true);
         mainUI.SetActive(false);
-        memoryText.text = $"{GetDisplayName(selectedItem_item)}：{PlayerScript.ownedItems[selectedItem_item.ToString()]}";
+        memoryText.fontSize = size;
+        memoryText.text = message;
     }
 
     public void CloseMemoryView()
@@ -663,9 +693,14 @@ public class UIController : MonoBehaviour
 
     public void touchedSellConfirmButton()
     {
-        audioController.PlayButtonSound();
         if (selectedCrystal_sell == ItemList.None)
             return;
+        audioController.PlayButtonSound();
+        if (PlayerPrefs.GetInt("ownedItems_Helmet", 0) == 1 || PlayerScript.coins >= 400)
+        {
+            priceDescriptionText.text = "結晶を売る必要はないようだ";
+            return;
+        }
         PlayerScript.ownedItems[selectedCrystal_sell.ToString()] -= 1;
 
         PlayerScript.coins += GetItemPrice(selectedCrystal_sell);
@@ -800,6 +835,7 @@ public class UIController : MonoBehaviour
 
     public void touchedKeybord(int number)
     {
+        audioController.PlayButtonSound();
         ErrorMessageText.text = "";
         if (number == 0 && currentDigit == 0)
         {

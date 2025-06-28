@@ -39,6 +39,11 @@ public class ItemCell : MonoBehaviour
         {
             itemCountText.text = "";
         }
+
+        if (item == ItemList.MiniMap)
+        {
+            this.gameObject.GetComponent<Button>().interactable = false;
+        }
     }
 
     public void Initialize_crystal(string name, int count, UIController controller)
@@ -91,7 +96,7 @@ public class ItemCell : MonoBehaviour
 
     public void OnClick()
     {
-        audioController.PlayButtonSound();
+        if (this.gameObject.GetComponent<Button>().interactable) audioController.PlayButtonSound();
         if (cellType == CellType.item)
         {
             UI.touchedCell_item(itemList, this.gameObject);
@@ -113,7 +118,7 @@ public class ItemCell : MonoBehaviour
             UI.selectedItem_buy = itemList;
             if (itemList == ItemList.Helmet)
             {
-                UI.itemDescriptionText.text = "結晶を供給すれば記憶を再生できます";
+                UI.itemDescriptionText.text = GetItemDescription(itemList);
             }
             else
             {

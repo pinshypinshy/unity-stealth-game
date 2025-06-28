@@ -17,12 +17,12 @@ TagManager:
   - Water
   - UI
   - Enemy
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - PlayerPoint
+  - Floor
+  - Wall
+  - EnemyPoint
+  - Stand
+  - InteriorProp
   - 
   - 
   - 

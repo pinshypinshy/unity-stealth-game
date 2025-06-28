@@ -28,11 +28,11 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        SetAnimation();
         if (PlayerScript.isInBox) return;
         if (isWarping) return;
 
         SetSpeed();
-        SetAnimation();
 
         float horizontal = Input.GetAxisRaw("Horizontal"); // A/D or ←/→
         float vertical = Input.GetAxisRaw("Vertical");     // W/S or ↑/↓
@@ -89,6 +89,8 @@ public class PlayerMovement : MonoBehaviour
     {
         bool isMoving = GetMoveKey();
         bool isShiftHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+
+        if (PlayerScript.isInBox) isMoving = false;
 
         string animationName;
         if (!isMoving) animationName = "Idle";
