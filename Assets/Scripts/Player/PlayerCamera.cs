@@ -6,7 +6,7 @@ public class PlayerCamera : MonoBehaviour
 {
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private GameObject mainCamera;
-    float mouseSensitivity = 100f; //WebGLでBuild時100f
+    float mouseSensitivity = 800f; //WebGLでBuild時100f
 
     private float xRotation = 0f;
     private Vector3 defaultLocalPosition;

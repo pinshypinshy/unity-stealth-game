@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    bool mobileBuild = false;
+
     [SerializeField] private Transform cameraPivotTransform;
     public static float walkSpeed = 3f;         // 通常の歩く速度
     public static float runSpeed = 5f;          // Shiftを押しているときの速度
@@ -17,6 +19,14 @@ public class PlayerMovement : MonoBehaviour
     public bool isWarping = false;
     public bool isOnTrap = false;
     AudioController audioController;
+
+    //スマホ用コード
+    public bool touchingForwardButton;
+    public bool touchingBackButton;
+    public bool touchingRightButton;
+    public bool touchingLeftButton;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -34,8 +44,21 @@ public class PlayerMovement : MonoBehaviour
 
         SetSpeed();
 
-        float horizontal = Input.GetAxisRaw("Horizontal"); // A/D or ←/→
-        float vertical = Input.GetAxisRaw("Vertical");     // W/S or ↑/↓
+        float horizontal = 0f;
+        float vertical = 0f;
+        if (!mobileBuild)
+        {
+            horizontal = Input.GetAxisRaw("Horizontal"); // A/D or ←/→
+            vertical = Input.GetAxisRaw("Vertical");     // W/S or ↑/↓
+        }
+        else
+        {
+            if (touchingForwardButton) vertical += 1f;
+            if (touchingBackButton) vertical -= 1f;
+            if (touchingRightButton) horizontal += 1f;
+            if (touchingLeftButton) horizontal -= 1f;
+        }
+
 
         // 入力ベクトル
         Vector3 inputDirection = new Vector3(horizontal, 0f, vertical).normalized;
@@ -58,6 +81,8 @@ public class PlayerMovement : MonoBehaviour
             float currentSpeed = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)
                 ? runSpeed
                 : walkSpeed;
+
+            if (mobileBuild) currentSpeed = runSpeed;
 
             Vector3 velocity = moveDir * currentSpeed;
 
@@ -87,8 +112,20 @@ public class PlayerMovement : MonoBehaviour
 
     void SetAnimation()
     {
-        bool isMoving = GetMoveKey();
+        bool isMoving;
+        if (!mobileBuild)
+        {
+            isMoving = GetMoveKey();
+        }
+        else
+        {
+            isMoving = IsTouchingMoveButton();
+        }
+
+
         bool isShiftHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+
+        if (mobileBuild) isShiftHeld = true;
 
         if (PlayerScript.isInBox) isMoving = false;
 
@@ -124,7 +161,7 @@ public class PlayerMovement : MonoBehaviour
         {
             audioController.PlayTrapSound();
         }
-        
+
     }
 
     public void HideInBox(GameObject boxObj)
@@ -138,5 +175,26 @@ public class PlayerMovement : MonoBehaviour
     {
         this.gameObject.GetComponent<PlayerCamera>().ZoomIn();
         this.transform.position = lastPos;
+    }
+
+    bool IsTouchingMoveButton()
+    {
+        return touchingForwardButton || touchingBackButton || touchingRightButton || touchingLeftButton;
+    }
+
+    public void touchedMoveButtonDown(string direction)
+    {
+        if (direction == "forward") touchingForwardButton = true;
+        if (direction == "back") touchingBackButton = true;
+        if (direction == "right") touchingRightButton = true;
+        if (direction == "left") touchingLeftButton = true;
+    }
+
+    public void touchedMoveButtonUp(string direction)
+    {
+        if (direction == "forward") touchingForwardButton = false;
+        if (direction == "back") touchingBackButton = false;
+        if (direction == "right") touchingRightButton = false;
+        if (direction == "left") touchingLeftButton = false;
     }
 }
